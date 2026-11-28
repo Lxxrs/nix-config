@@ -66,3 +66,18 @@ nixos-rebuild switch --rollback
 # format all .nix files
 nix fmt *.nix
 ```
+
+## Usage
+
+### Package Search
+
+```sh
+# Nix Packages
+nix search nixpkgs package-name
+
+# Brew
+brew search package-name
+
+# Mac App Store
+mas search package-name
+```

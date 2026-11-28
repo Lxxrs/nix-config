@@ -124,6 +124,7 @@
             "lua"
             "lua-language-server"
             "luarocks"
+            "mas"
             "mole"
             "anomalyco/tap/opencode-v2"
             "ripgrep"
