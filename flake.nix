@@ -183,6 +183,51 @@
           # Set Git commit hash for darwin-version.
           configurationRevision = self.rev or self.dirtyRev or null;
 
+          defaults = {
+            dock = {
+              autohide = false;
+              persistent-apps = [
+                # Launchpad
+                "/Applications/Firefox.app"
+                "/Applications/Helium.app"
+                "/Applications/Zen.app"
+                "/Applications/Mullvad Browser.app"
+                "/Applications/Tor Browser.app"
+                "/Applications/Safari.app"
+                "/Applications/Nix Apps/Signal.app"
+                "/Applications/Nix Apps/Element.app"
+                "/System/Applications/Messages.app"
+                "/Applications/Nix Apps/Discord.app"
+                "/Applications/Nix Apps/Thunderbird.app"
+                "/System/Applications/Mail.app"
+                "/System/Applications/Maps.app"
+                "/System/Applications/Photos.app"
+                "/System/Applications/Calendar.app"
+                "/System/Applications/Reminders.app"
+                "/System/Applications/Notes.app"
+                "/System/Applications/Music.app"
+                "/System/Applications/App Store.app"
+                "/System/Applications/System Settings.app"
+                "/System/Applications/Calculator.app"
+                "/System/Applications/Utilities/Activity Monitor.app"
+                "/Applications/Nix Apps/Ghostty.app"
+                "/Applications/Nix Apps/VSCodium.app"
+                "/Applications/Manet.app"
+                "/Applications/Home Assistant.app"
+                "/Applications/Claude.app"
+                "/Applications/Actual.app"
+                #
+              ];
+            };
+            finder.FXPreferredViewStyle = "clmv";
+            loginwindow.GuestEnabled = false;
+            NSGlobalDomain = {
+              AppleICUForce24HourTime = true;
+              AppleInterfaceStyle = "Dark";
+              KeyRepeat = 2;
+            };
+          };
+
           primaryUser = username;
 
           # Used for backwards compatibility, please read the changelog before changing.
