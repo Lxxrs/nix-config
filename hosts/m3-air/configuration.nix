@@ -43,7 +43,6 @@ in
       "incus"
       "kubernetes-cli"
       "lazygit"
-      "lua-language-server"
       "mas"
       "mole"
       "anomalyco/tap/opencode-v2"

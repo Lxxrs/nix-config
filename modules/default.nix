@@ -1,71 +1,82 @@
 # modules/default.nix
+
 {
   config,
   pkgs,
   ...
 }:
+
 {
-  # Packages for every host.
-  environment.systemPackages = with pkgs; [
-    anki-bin
-    asciiquarium
-    ast-grep
-    bat
-    btop
-    cargo
-    claude-code
-    curl
-    deadnix
-    discord
-    docker
-    docker-buildx
-    docker-compose
-    element-desktop
-    fastfetch
-    fd
-    #firefox
-    fish
-    fish-lsp
-    fzf
-    git
-    git-cliff
-    git-filter-repo
-    go
-    go-task
-    jujutsu
-    jq
-    kind
-    kubectx
-    k9s
-    localsend
-    lua
-    luarocks
-    minikube
-    mtr
-    neovim
-    nixd
-    nixfmt-tree
-    nmap
-    obsidian
-    openlogi
-    opentofu
-    pnpm
-    ripgrep
-    starship
-    statix
-    thunderbird
-    tig
-    tlrc
-    tree
-    tshark
-    typst
-    uv
-    vscodium
-    wget
-    yq
-    yt-dlp
-    zig
-  ];
+  environment = {
+
+    # Packages for every host.
+    systemPackages = with pkgs; [
+      anki-bin
+      asciiquarium
+      ast-grep
+      bat
+      btop
+      cargo
+      claude-code
+      curl
+      deadnix
+      discord
+      docker
+      docker-buildx
+      docker-compose
+      element-desktop
+      fastfetch
+      fd
+      #firefox
+      fish
+      fish-lsp
+      fzf
+      git
+      git-cliff
+      git-filter-repo
+      go
+      go-task
+      jujutsu
+      jq
+      kind
+      kubectx
+      k9s
+      localsend
+      lua
+      luarocks
+      lua-language-server
+      minikube
+      mtr
+      neovim
+      nixd
+      nixfmt-tree
+      nmap
+      obsidian
+      openlogi
+      opentofu
+      pnpm
+      ripgrep
+      starship
+      statix
+      thunderbird
+      tig
+      tlrc
+      tree
+      tshark
+      typst
+      uv
+      vscodium
+      wget
+      yq
+      yt-dlp
+      zig
+    ];
+
+    variables = {
+      EDITOR = "nvim";
+    };
+
+  };
 
   fonts.packages = [
     pkgs.nerd-fonts.jetbrains-mono
