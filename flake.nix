@@ -12,6 +12,7 @@
       self,
       nix-darwin,
       nixpkgs,
+      ...
     }:
     let
       username = "lars";
@@ -56,6 +57,7 @@
           pkgs.docker-compose
           pkgs.element-desktop
           pkgs.fastfetch
+          #pkgs.firefox
           pkgs.fish
           pkgs.fish-lsp
           pkgs.fd
@@ -77,6 +79,7 @@
           pkgs.nixfmt-tree
           pkgs.nmap
           pkgs.obsidian
+          pkgs.openlogi
           pkgs.opentofu
           pkgs.pnpm
           #pkgs.ripgrep
@@ -86,6 +89,8 @@
           pkgs.go-task
           pkgs.thunderbird
           pkgs.tig
+          pkgs.tlrc
+          pkgs.tree
           pkgs.tshark
           pkgs.typst
           pkgs.uv
@@ -139,6 +144,7 @@
             "firefox"
             "focusrite-control-2"
             "helium-browser"
+            "iina"
             "mullvad-browser"
             "mullvad-vpn"
             "opencode-desktop"
