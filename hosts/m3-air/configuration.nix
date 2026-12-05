@@ -9,10 +9,6 @@ let
 in
 {
   environment = {
-    # Add Nix's fish to /etc/shells so chsh accepts it.
-    shells = [
-      pkgs.fish
-    ];
 
     # List packages installed in system profile. To search by name, run:
     # $ nix search nixpkgs wget

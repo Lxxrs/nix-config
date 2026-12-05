@@ -9,6 +9,11 @@
 {
   environment = {
 
+    # Add Nix's fish to /etc/shells so chsh accepts it.
+    shells = [
+      pkgs.fish
+    ];
+
     # Packages for every host.
     systemPackages = with pkgs; [
       anki-bin
@@ -113,8 +118,12 @@
     # Enable alternative shell support.
     fish = {
       enable = true;
+      shellAbbrs = {
+        gco = "git checkout";
+        vi = "nvim";
+        vim = "nvim";
+      };
     };
-
   };
 
 }
