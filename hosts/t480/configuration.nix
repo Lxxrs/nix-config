@@ -2,7 +2,6 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
-  config,
   pkgs,
   ...
 }:
@@ -32,21 +31,18 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    bat
-    fastfetch
-    fd
-    fish
-    fzf
-    git
-    lua
-    neovim
-    ripgrep
+    actual-client
+    alsa-scarlett-gui
+    containerlab
+    ente-auth
+    ghostty
+    lazygit
+    mullvad-vpn
+    nerdctl
     rpi-imager
+    signal-desktop
     steam
-    tealdeer
-    tig
-    uv
-    yt-dlp
+    vivaldi
   ];
 
   # i18n
@@ -91,18 +87,8 @@
   };
 
   # NIX
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  # NIXPKGS
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # PROGRAMS
-  # Install firefox.
-  programs.firefox.enable = true;
+  # Automatic cleanup using garbage collection - NixOS
+  nix.settings.auto-optimise-store = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -172,9 +158,9 @@
         "networkmanager"
         "wheel"
       ];
-      packages = with pkgs; [
-        # thunderbird
-      ];
+      #packages = with pkgs; [
+      # thunderbird
+      #];
       shell = pkgs.fish;
     };
   };
