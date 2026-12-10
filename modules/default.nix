@@ -134,6 +134,10 @@
     # Install Firefox
     #firefox = {
     #  enable = true;
+    #  languagePacks = [ "de" "en-US" ];
+    #  policies = {
+    #
+    #};
     #};
 
     # Enable alternative shell support.
