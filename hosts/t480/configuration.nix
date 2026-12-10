@@ -141,10 +141,6 @@
     };
   };
 
-  # TIME
-  # Set your time zone.
-  time.timeZone = "Europe/Berlin";
-
   # USERS
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users = {
