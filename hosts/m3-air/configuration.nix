@@ -38,10 +38,16 @@ in
       "astro"
       "container"
       "incus"
+      "gh"
+      "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
       "lazygit"
+      "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
       "anomalyco/tap/opencode-v2"
+      "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
+      "prek"
       "ripgrep" # opencode dependency
+      "typstyle" # newer than nixpkg - https://repology.org/project/typstyle/versions
     ];
 
     casks = [
