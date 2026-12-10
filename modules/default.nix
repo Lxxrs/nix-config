@@ -95,6 +95,10 @@
       options = "--delete-older-than 10d";
     };
 
+    optimise = {
+      automatic = true;
+    };
+
     # Necessary for using flakes.
     settings = {
       experimental-features = [
