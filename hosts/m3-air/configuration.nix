@@ -36,11 +36,11 @@ in
     # Formulae to install
     brews = [
       "astro"
-      "container"
+      "container" # newer than nixpkg - https://repology.org/project/container/versions
       "incus"
       "gh"
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
-      "lazygit"
+      "lazygit" # v0.66 - newer than nixpkg
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
       "anomalyco/tap/opencode-v2"
@@ -51,25 +51,25 @@ in
     ];
 
     casks = [
-      "actual"
+      "actual" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=actual#show=actual-client
       "bitwarden"
       "claude"
       "ente-auth"
       "etcher"
       "firefox"
       "focusrite-control-2"
-      "helium-browser"
+      "helium-browser" # not available as nixpkg - https://search.nixos.org/packages?channel=unstable&query=helium
       "iina"
       "mullvad-browser"
       "mullvad-vpn"
       "opencode-desktop"
-      "orbstack"
-      "raspberry-pi-imager"
-      "signal"
+      "orbstack" # newer than nixpkg - https://repology.org/project/orbstack/versions
+      "raspberry-pi-imager" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=rpi-imager#show=rpi-imager
       "rex-app"
+      "signal" # emojis weird on nixpkg
       "tor-browser"
-      "vivaldi"
-      "zen"
+      "vivaldi" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=vivaldi#show=vivaldi
+      "zen" # not available as nixpkg
     ];
 
     #taps = [
