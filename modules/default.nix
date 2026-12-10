@@ -15,45 +15,64 @@
 
     # Packages for every host.
     systemPackages = with pkgs; [
-      anki-bin
+
+      # CLI
       asciiquarium
       ast-grep
       bat
       btop
-      cargo
-      claude-code
       curl
-      deadnix
-      discord
-      docker
-      docker-buildx
-      docker-compose
-      element-desktop
       fastfetch
       fd
-      #firefox
       fish
       fish-lsp
       fzf
       git
       git-cliff
       git-filter-repo
-      go
-      go-task
       jujutsu
+      just
       jq
+      pdfminer
+
+      # Dev
+      astro-language-server
+      cargo
+      docker
+      docker-buildx
+      docker-compose
+      go
+      golangci-lint
+      gopls
+      nodejs
+      tytanic
+
+      # Nix tooling
+      deadnix
+      nixd
+      nixfmt-tree
+      statix
+
+      # GUI apps
+      anki-bin
+      discord
+      element-desktop
+      #firefox
+      localsend
+
+      # Misc
+      claude-code
+      go-task
       kind
+      kubectl
       kubectx
       k9s
-      localsend
       lua
       luarocks
       lua-language-server
       minikube
       mtr
       neovim
-      nixd
-      nixfmt-tree
       nmap
       obsidian
       openlogi
@@ -61,7 +80,6 @@
       pnpm
       ripgrep
       starship
-      statix
       thunderbird
       tig
       tlrc

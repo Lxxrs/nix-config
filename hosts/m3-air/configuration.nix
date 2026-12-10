@@ -37,7 +37,6 @@ in
       "astro"
       "container"
       "incus"
-      "kubernetes-cli"
       "lazygit"
       "mas"
       "mole"
