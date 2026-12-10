@@ -37,10 +37,14 @@ fall back to Homebrew only when nixpkgs has no macOS build.
 ```sh
 # Update
 nix flake update --flake ~/nix-config
+```
 
+```sh
 # Build
 darwin-rebuild build --flake ~/nix-config#m3-air
+```
 
+```sh
 # Apply
 sudo darwin-rebuild switch --flake ~/nix-config#m3-air
 ```
@@ -96,10 +100,14 @@ nix fmt .
 ```sh
 # Nix Packages
 nix search nixpkgs package-name
+```
 
+```sh
 # Brew
 brew search package-name
+```
 
+```sh
 # Mac App Store
 mas search package-name
 ```
