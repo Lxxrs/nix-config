@@ -26,9 +26,6 @@ Shared packages and settings live in
         └── hardware-configuration.nix   # generated, don't edit by hand
 ```
 
-The Mac config lives directly in `flake.nix` for now. It moves to
-`hosts/m3-air/` once it grows big enough to be worth splitting.
-
 A package goes in `modules/default.nix` when both machines should have it,
 otherwise in the host's `configuration.nix`. On the Mac, prefer nixpkgs and
 fall back to Homebrew only when nixpkgs has no macOS build.
@@ -39,13 +36,18 @@ fall back to Homebrew only when nixpkgs has no macOS build.
 
 ```sh
 # Update
-sudo nix flake update
+nix flake update --flake ~/nix-config
 
 # Build
-sudo darwin-rebuild build --flake ~/nix-config#m3-air
+darwin-rebuild build --flake ~/nix-config#m3-air
 
 # Apply
 sudo darwin-rebuild switch --flake ~/nix-config#m3-air
+```
+
+```sh
+# All three together
+nix flake update --flake ~/nix-config && darwin-rebuild build --flake ~/nix-config#m3-air && sudo darwin-rebuild switch --flake ~/nix-config#m3-air
 ```
 
 ```sh
@@ -57,18 +59,27 @@ sudo darwin-rebuild --rollback
 
 ```sh
 # Update
-nix flake update
+nix flake update --flake ~/nix-config
+```
 
+```sh
 # Build
 nixos-rebuild build --flake ~/nix-config#t480
+```
 
+```sh
 # Apply
-nixos-rebuild switch --flake ~/nix-config#t480
+sudo nixos-rebuild switch --flake ~/nix-config#t480
+```
+
+```sh
+# All three together
+nix flake update --flake ~/nix-config && nixos-rebuild build --flake ~/nix-config#t480 && sudo nixos-rebuild switch --flake ~/nix-config#t480
 ```
 
 ```sh
 # Rollback
-nixos-rebuild switch --rollback
+sudo nixos-rebuild switch --rollback
 ```
 
 ## Dev
