@@ -52,10 +52,10 @@ in
 
     casks = [
       "actual"
-      "balenaetcher"
       "bitwarden"
       "claude"
       "ente-auth"
+      "etcher"
       "firefox"
       "focusrite-control-2"
       "helium-browser"
@@ -66,6 +66,7 @@ in
       "orbstack"
       "raspberry-pi-imager"
       "signal"
+      "rex-app"
       "tor-browser"
       "vivaldi"
       "zen"
