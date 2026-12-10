@@ -15,6 +15,7 @@ in
     systemPackages = with pkgs; [
       colima
       ghostty-bin
+      mas
     ];
   };
 
@@ -38,7 +39,6 @@ in
       "container"
       "incus"
       "lazygit"
-      "mas"
       "mole"
       "anomalyco/tap/opencode-v2"
       "ripgrep" # opencode dependency
