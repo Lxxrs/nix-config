@@ -44,7 +44,7 @@ in
       "mole"
       "anomalyco/tap/opencode-v2"
       "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
-      "prek"
+      "prek" # newer than nixpkg - https://repology.org/project/prek/versions
       "ripgrep" # opencode dependency
       "typstyle" # newer than nixpkg - https://repology.org/project/typstyle/versions
     ];
