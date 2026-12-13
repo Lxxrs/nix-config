@@ -88,6 +88,12 @@ in
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  # TouchID
+  security = {
+    pam.services.sudo_local.touchIdAuth = true;
+    pam.services.sudo_local.reattach = true;
+  };
+
   system = {
     # Set Git commit hash for darwin-version.
     configurationRevision = self.rev or self.dirtyRev or null;
