@@ -99,8 +99,13 @@ in
     configurationRevision = self.rev or self.dirtyRev or null;
 
     defaults = {
+      controlcenter = {
+        BatteryShowPercentage = true;
+      };
+
       dock = {
         autohide = false;
+        show-recents = false;
         persistent-apps = [
           # Launchpad
           "/Applications/Firefox.app"
@@ -127,6 +132,7 @@ in
           "/System/Applications/Calculator.app"
           "/System/Applications/Utilities/Activity Monitor.app"
           "/Applications/Nix Apps/Ghostty.app"
+          "/Applications/Rex.app"
           "/Applications/Nix Apps/VSCodium.app"
           "/Applications/Manet.app"
           "/Applications/Home Assistant.app"
@@ -135,8 +141,27 @@ in
           #
         ];
       };
-      finder.FXPreferredViewStyle = "clmv";
-      loginwindow.GuestEnabled = false;
+
+      finder = {
+        # always show file extensions (.txt, .nix, ...)
+        AppleShowAllExtensions = true;
+
+        FXPreferredViewStyle = "clmv";
+
+        # show full path in the window title
+        _FXShowPosixPathInTitle = true;
+
+        # show path bar at the bottom
+        ShowPathbar = true;
+
+        # show item count + free space
+        ShowStatusBar = true;
+      };
+
+      loginwindow = {
+        GuestEnabled = false;
+      };
+
       NSGlobalDomain = {
         AppleICUForce24HourTime = true;
         AppleInterfaceStyle = "Dark";
@@ -145,6 +170,9 @@ in
     };
 
     primaryUser = username;
+
+    # Disable boot sound
+    startup.chime = false;
 
     # Used for backwards compatibility, please read the changelog before changing.
     # $ darwin-rebuild changelog
