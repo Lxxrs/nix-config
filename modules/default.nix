@@ -1,14 +1,11 @@
 # modules/default.nix
-
 {
   lib,
   pkgs,
   ...
 }:
-
 {
   environment = {
-
     # Add Nix's fish to /etc/shells so chsh accepts it.
     shells = [
       pkgs.fish
@@ -16,7 +13,6 @@
 
     # Packages for every host.
     systemPackages = with pkgs; [
-
       # CLI
       asciiquarium
       ast-grep
@@ -99,7 +95,6 @@
     variables = {
       EDITOR = "nvim";
     };
-
   };
 
   fonts.packages = [
@@ -107,7 +102,6 @@
   ];
 
   nix = {
-
     # Automatic cleanup using garbage collection
     gc = {
       automatic = true;
@@ -125,14 +119,12 @@
         "flakes"
       ];
     };
-
   };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   programs = {
-
     # Install Firefox
     #firefox = {
     #  enable = true;

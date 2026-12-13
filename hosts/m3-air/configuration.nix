@@ -9,7 +9,6 @@ let
 in
 {
   environment = {
-
     # List packages installed in system profile. To search by name, run:
     # $ nix search nixpkgs wget
     systemPackages = with pkgs; [
@@ -86,7 +85,9 @@ in
   };
 
   # The platform the configuration will be used on.
-  nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs = {
+    hostPlatform = "aarch64-darwin";
+  };
 
   # TouchID
   security = {
