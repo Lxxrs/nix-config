@@ -1,6 +1,7 @@
 # modules/default.nix
 
 {
+  lib,
   pkgs,
   ...
 }:
@@ -153,6 +154,5 @@
   };
 
   # Set your time zone.
-  time.timeZone = "Europe/Berlin";
-
+  time.timeZone = lib.mkDefault "Europe/Berlin";
 }
