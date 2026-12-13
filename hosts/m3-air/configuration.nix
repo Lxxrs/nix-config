@@ -38,7 +38,6 @@ in
       "astro"
       "container" # newer than nixpkg - https://repology.org/project/container/versions
       "incus"
-      "gh"
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
       "lazygit" # v0.66 - newer than nixpkg
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions

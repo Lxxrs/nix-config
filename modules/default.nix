@@ -27,6 +27,7 @@
       fish
       fish-lsp
       fzf
+      gh
       git
       git-cliff
       git-filter-repo
