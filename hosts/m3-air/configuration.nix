@@ -36,8 +36,8 @@ in
     brews = [
       "astro"
       "container" # newer than nixpkg - https://repology.org/project/container/versions
-      "incus"
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
+      "incus" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=incus#show=incus
       "lazygit" # v0.66 - newer than nixpkg
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
