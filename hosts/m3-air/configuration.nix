@@ -41,7 +41,7 @@ in
       "lazygit" # v0.66 - newer than nixpkg
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
-      "anomalyco/tap/opencode-v2"
+      "opencode"
       "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
       "prek" # newer than nixpkg - https://repology.org/project/prek/versions
       "ripgrep" # opencode dependency
