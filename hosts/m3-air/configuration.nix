@@ -91,11 +91,14 @@ in
     masApps = {
       "Home Assistant" = 1099568401;
       "Keynote: Design Presentations" = 361285480;
-      #"Manet Music" = 6470928235;
+      "Magnet" = 441258766;
+      "Manet Music" = 6470928235;
       "Numbers: Make Spreadsheets" = 361304891;
       "Pages: Create Documents" = 361309726;
+      "Shazam" = 897118787;
       "uBlock Origin Lite" = 6745342698;
       "WireGuard" = 1451685025;
+      "Xcode" = 497799835;
     };
   };
 
