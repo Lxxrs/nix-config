@@ -37,7 +37,9 @@ in
       "astro"
       "container" # newer than nixpkg - https://repology.org/project/container/versions
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
+      "hermes-agent" # not available as nixpkg
       "incus" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=incus#show=incus
+      "iperf3"
       "lazygit" # v0.66 - newer than nixpkg
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
@@ -45,6 +47,8 @@ in
       "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
       "prek" # newer than nixpkg - https://repology.org/project/prek/versions
       "ripgrep" # opencode dependency
+      "tinymist"
+      "tree-sitter-cli"
       "typstyle" # newer than nixpkg - https://repology.org/project/typstyle/versions
     ];
 
