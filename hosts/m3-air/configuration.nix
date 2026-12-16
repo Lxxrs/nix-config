@@ -54,21 +54,32 @@ in
 
     casks = [
       "actual" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=actual#show=actual-client
+      "betterdisplay"
       "bitwarden"
       "claude"
+      "dangerzone"
+      "davit"
       "ente-auth"
       "etcher"
       "firefox"
       "focusrite-control-2"
       "helium-browser" # not available as nixpkg - https://search.nixos.org/packages?channel=unstable&query=helium
+      "hermes-desktop" # not available as nixpkg
+      "homebrew-app"
       "iina"
+      "logseq"
       "mullvad-browser"
       "mullvad-vpn"
       "opencode-desktop"
       "orbstack" # newer than nixpkg - https://repology.org/project/orbstack/versions
+      "podman-desktop"
+      "puremac"
       "raspberry-pi-imager" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=rpi-imager#show=rpi-imager
+      "rectangle"
       "rex-app"
       "signal" # emojis weird on nixpkg
+      "sweet-home3d"
+      "tailscale-app"
       "tor-browser"
       "vivaldi" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=vivaldi#show=vivaldi
       "zen" # not available as nixpkg
