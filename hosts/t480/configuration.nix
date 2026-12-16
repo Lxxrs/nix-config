@@ -32,6 +32,7 @@
     containerlab
     ente-auth
     ghostty
+    incus
     lazygit
     mullvad-vpn
     nerdctl
