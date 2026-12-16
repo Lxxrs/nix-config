@@ -17,6 +17,7 @@
       asciiquarium
       ast-grep
       bat
+      broot
       btop
       curl
       fastfetch
@@ -31,7 +32,10 @@
       jujutsu
       just
       jq
+      lsd
       pdfminer
+      stow
+      zoxide
 
       # Dev
       astro-language-server
