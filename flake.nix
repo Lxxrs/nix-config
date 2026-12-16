@@ -37,5 +37,16 @@
           ./hosts/t480/configuration.nix
         ];
       };
+
+      # Dell Latitude 7490 - Build nixOS flake using:
+      # sudo nixos-rebuild switch --flake ~/nix-config#latitude-7490
+      nixosConfigurations."l7490" = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs self; };
+        modules = [
+          ./modules/default.nix
+          ./hosts/latitude-7490/configuration.nix
+        ];
+      };
+
     };
 }
