@@ -43,10 +43,12 @@
       docker
       docker-buildx
       docker-compose
+      docker-language-server
       go
       golangci-lint
       gopls
       nodejs
+      podman
       tytanic
 
       # Nix tooling
