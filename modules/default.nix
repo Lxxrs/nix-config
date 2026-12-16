@@ -53,8 +53,11 @@
 
       # Nix tooling
       deadnix
+      dix
       nixd
+      nixfmt
       nixfmt-tree
+      rom
       statix
 
       # GUI apps
