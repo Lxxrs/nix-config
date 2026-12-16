@@ -90,9 +90,9 @@ in
   };
 
   # TouchID
-  security = {
-    pam.services.sudo_local.touchIdAuth = true;
-    pam.services.sudo_local.reattach = true;
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
   };
 
   system = {
