@@ -108,6 +108,7 @@
 
   fonts.packages = [
     pkgs.nerd-fonts.jetbrains-mono
+    pkgs.source-sans-pro
   ];
 
   nix = {
