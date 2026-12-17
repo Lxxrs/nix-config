@@ -44,7 +44,7 @@
         specialArgs = { inherit inputs self; };
         modules = [
           ./modules/default.nix
-          ./hosts/latitude-7490/configuration.nix
+          ./hosts/l7490/configuration.nix
         ];
       };
 

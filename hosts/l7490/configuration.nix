@@ -116,7 +116,16 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+    settings.PermitRootLogin = "no";
+  };
+  users.users.lars.openssh.authorizedKeys.keys = [ "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBJ8ftViSxVjffCFqT30oQADQucr1FiCw3VCp1F9aqRjhg031YEg7mlAFZrizvYvJwXr0QuQnDgPPU0Wa45CfWh1Hy2gZhqGTtTWTMhfYVqGdAPwZbnwZG/WgzrAb+WgMw==" ];
+  
+  # keep runnign with the lid closed
+  services.logind.settings.Login.HandleLidSwitch = "ignore";
+
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
