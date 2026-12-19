@@ -21,7 +21,7 @@ in
 
   programs = {
     # Deploy latitude-7490 from here, then type the action: switch, test or boot
-    fish.shellAbbrs.deploy-latitude = "nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes";
+    fish.shellAliases.deploy-latitude = "nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec";
 
     ssh = {
       extraConfig = ''
