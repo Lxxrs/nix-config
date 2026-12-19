@@ -68,6 +68,7 @@ in
       "homebrew-app"
       "iina"
       "logseq"
+      "mistral-vibe-app"
       "mullvad-browser"
       "mullvad-vpn"
       "opencode-desktop"
@@ -156,6 +157,7 @@ in
           "/Applications/Manet.app"
           "/Applications/Home Assistant.app"
           "/Applications/Claude.app"
+          "/Applications/Vibe.app"
           "/Applications/Actual.app"
           #
         ];
