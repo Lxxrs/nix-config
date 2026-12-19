@@ -5,10 +5,10 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -17,8 +17,9 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  boot.initrd.luks.devices."luks-25e69b27-23eb-4fd8-8093-34482c052c6a".device = "/dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a";
-  networking.hostName = "l7490"; # Define your hostname.
+  boot.initrd.luks.devices."luks-25e69b27-23eb-4fd8-8093-34482c052c6a".device =
+    "/dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a";
+  networking.hostName = "latitude-7490"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -85,10 +86,13 @@
   users.users."lars" = {
     isNormalUser = true;
     description = "lars";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
+      #  thunderbird
     ];
   };
 
@@ -101,8 +105,8 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
+    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -121,11 +125,12 @@
     settings.PasswordAuthentication = false;
     settings.PermitRootLogin = "no";
   };
-  users.users.lars.openssh.authorizedKeys.keys = [ "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBJ8ftViSxVjffCFqT30oQADQucr1FiCw3VCp1F9aqRjhg031YEg7mlAFZrizvYvJwXr0QuQnDgPPU0Wa45CfWh1Hy2gZhqGTtTWTMhfYVqGdAPwZbnwZG/WgzrAb+WgMw==" ];
-  
+  users.users.lars.openssh.authorizedKeys.keys = [
+    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBJ8ftViSxVjffCFqT30oQADQucr1FiCw3VCp1F9aqRjhg031YEg7mlAFZrizvYvJwXr0QuQnDgPPU0Wa45CfWh1Hy2gZhqGTtTWTMhfYVqGdAPwZbnwZG/WgzrAb+WgMw=="
+  ];
+
   # keep runnign with the lid closed
   services.logind.settings.Login.HandleLidSwitch = "ignore";
-
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
