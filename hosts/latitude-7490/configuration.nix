@@ -32,6 +32,16 @@
   # No editing the boot command line, otherwise anyone at the keyboard gets root via init=/bin/sh
   boot.loader.systemd-boot.editor = false;
 
+  # Keep only the last 10 versions in the boot menu, so /boot doesn't fill up
+  boot.loader.systemd-boot.configurationLimit = 10;
+
+  # Delete versions older than 30 days, once a week
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
   networking.hostName = "latitude-7490"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
