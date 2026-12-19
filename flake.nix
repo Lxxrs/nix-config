@@ -38,8 +38,9 @@
         ];
       };
 
-      # Dell Latitude 7490 - Build nixOS flake using:
-      # sudo nixos-rebuild switch --flake ~/nix-config#latitude-7490
+      # Dell Latitude 7490 - Deploy from the Mac using (fish abbr: deploy-latitude):
+      # $ nixos-rebuild switch --flake ~/nix-config#latitude-7490 --target-host latitude-7490 \
+      #     --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes
       nixosConfigurations."latitude-7490" = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
