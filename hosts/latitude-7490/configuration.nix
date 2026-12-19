@@ -21,6 +21,17 @@
 
   boot.initrd.luks.devices."luks-25e69b27-23eb-4fd8-8093-34482c052c6a".device =
     "/dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a";
+
+  # Unlock root and swap with the TPM at boot. The password still works as a fallback.
+  boot.initrd.luks.devices."luks-55abd943-c4ed-4b66-941a-d0bedc299cdd".crypttabExtraOpts = [
+    "tpm2-device=auto"
+  ];
+  boot.initrd.luks.devices."luks-25e69b27-23eb-4fd8-8093-34482c052c6a".crypttabExtraOpts = [
+    "tpm2-device=auto"
+  ];
+  # No editing the boot command line, otherwise anyone at the keyboard gets root via init=/bin/sh
+  boot.loader.systemd-boot.editor = false;
+
   networking.hostName = "latitude-7490"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -135,6 +146,34 @@
 
   # keep runnign with the lid closed
   services.logind.settings.Login.HandleLidSwitch = "ignore";
+
+  # Never sleep
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = false;
+    AllowHibernation = false;
+    AllowHybridSleep = false;
+    AllowSuspendThenHibernate = false;
+  };
+
+  # Battery: hold it at 50-55 % (the lowest Dell allows). TLP also switches the mode to Custom.
+  services.tlp = {
+    enable = true;
+    settings = {
+      START_CHARGE_THRESH_BAT0 = 50;
+      STOP_CHARGE_THRESH_BAT0 = 55;
+    };
+  };
+  # Plasma turns this on, and NixOS won't run it together with TLP
+  services.power-profiles-daemon.enable = false;
+
+  # Long power cut: shut down cleanly at 10 % instead of running the battery flat
+  services.upower = {
+    enable = true;
+    criticalPowerAction = "PowerOff";
+    percentageLow = 25;
+    percentageCritical = 15;
+    percentageAction = 10;
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
