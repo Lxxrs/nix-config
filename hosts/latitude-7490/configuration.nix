@@ -176,6 +176,12 @@
     percentageAction = 10;
   };
 
+  # Deploys from the Mac: copying the build over needs a trusted user
+  nix.settings.trusted-users = [
+    "root"
+    "@wheel"
+  ];
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
