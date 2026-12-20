@@ -17,11 +17,14 @@
     initrd = {
       luks = {
         devices = {
-          "luks-25e69b27-23eb-4fd8-8093-34482c052c6a".device =
-            "/dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a";
           # Unlock root and swap with the TPM at boot. The password still works as a fallback.
-          "luks-55abd943-c4ed-4b66-941a-d0bedc299cdd".crypttabExtraOpts = "tpm2-device=auto";
-          "luks-25e69b27-23eb-4fd8-8093-34482c052c6a".crypttabExtraOpts = "tpm2-device=auto";
+          # root
+          "luks-55abd943-c4ed-4b66-941a-d0bedc299cdd".crypttabExtraOpts = [ "tpm2-device=auto" ];
+          # swap
+          "luks-25e69b27-23eb-4fd8-8093-34482c052c6a" = {
+            device = "/dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a";
+            crypttabExtraOpts = [ "tpm2-device=auto" ];
+          };
         };
       };
     };
