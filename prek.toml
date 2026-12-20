@@ -1,0 +1,51 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+default_install_hook_types = ["pre-commit", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+    { id = "check-added-large-files" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "nixfmt"
+name = "nixfmt (format)"
+entry = "nixfmt"
+language = "system"
+files = '\.nix$'
+
+[[repos.hooks]]
+id = "statix"
+name = "statix (lint)"
+entry = "statix check"
+language = "system"
+files = '\.nix$'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "deadnix"
+name = "deadnix (unused code)"
+entry = "deadnix --fail"
+language = "system"
+files = '\.nix$'
+
+# Evaluates all three hosts (via the `checks` output in flake.nix) and the
+# formatter for every system. Nothing is built. Takes ~20 s, so it runs
+# before a push rather than before every commit.
+[[repos.hooks]]
+id = "nix-flake-check"
+name = "nix flake check (all hosts)"
+entry = "nix flake check --all-systems --no-build"
+language = "system"
+files = '(\.nix|flake\.lock)$'
+pass_filenames = false
+stages = ["pre-push"]
