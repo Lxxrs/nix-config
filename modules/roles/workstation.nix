@@ -1,0 +1,79 @@
+# Machines I sit in front of (m3-air, t480): GUI apps, dev tools, fonts.
+# Works on macOS and NixOS.
+{ pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    # paste everything under "Workstations only" here (CLI, Dev, Nix tooling, GUI apps, Misc)
+    # CLI
+    asciiquarium
+    ast-grep
+    broot
+    fastfetch
+    fish-lsp
+    gh
+    git-cliff
+    git-filter-repo
+    jujutsu
+    just
+    pdfminer
+    stow
+
+    # Dev
+    astro-language-server
+    cargo
+    docker
+    docker-buildx
+    docker-compose
+    docker-language-server
+    go
+    golangci-lint
+    gopls
+    nodejs
+    podman
+    tytanic
+
+    # Nix tooling
+    deadnix
+    nixd
+    nixfmt
+    nixfmt-tree
+    rom
+    statix
+
+    # GUI apps
+    anki-bin
+    discord
+    element-desktop
+    #firefox
+    localsend
+
+    # Misc
+    claude-code
+    go-task
+    kind
+    kubectl
+    kubectx
+    k9s
+    lua
+    luarocks
+    lua-language-server
+    minikube
+    nmap
+    obsidian
+    openlogi
+    opentofu
+    pnpm
+    thunderbird
+    tshark
+    typst
+    uv
+    vscodium
+    yt-dlp
+    zig
+  ];
+
+  fonts.packages = [
+    pkgs.nerd-fonts.jetbrains-mono
+    pkgs.source-sans-pro
+  ];
+}

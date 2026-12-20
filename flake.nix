@@ -31,8 +31,8 @@
       darwinConfigurations."m3-air" = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit inputs self; };
         modules = [
-          ./modules/default.nix
-          ./hosts/m3-air/configuration.nix
+          ./modules/common
+          ./modules/roles/workstation.nix
         ];
       };
 
@@ -41,8 +41,8 @@
       nixosConfigurations."t480" = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
-          ./modules/default.nix
-          ./hosts/t480/configuration.nix
+          ./modules/common
+          ./modules/roles/workstation.nix
         ];
       };
 
@@ -52,8 +52,8 @@
       nixosConfigurations."latitude-7490" = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
-          ./modules/default.nix
-          ./hosts/latitude-7490/configuration.nix
+          ./modules/common
+          ./modules/roles/workstation.nix
         ];
       };
 
