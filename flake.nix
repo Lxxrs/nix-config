@@ -15,6 +15,10 @@
     # Secure Boot for the latitude (pinned to a release)
     lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
     lanzaboote.inputs.nixpkgs.follows = "nixos-stable";
+
+    # Secrets: encrypted in the repo, decrypted on the host (see .sops.yaml)
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixos-stable";
   };
 
   outputs =
