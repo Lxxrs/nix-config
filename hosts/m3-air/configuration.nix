@@ -1,11 +1,11 @@
 # MacBook Air M3 (nix-darwin)
-{
-  pkgs,
-  ...
-}:
+
+{ pkgs, ... }:
+
 let
   username = "lars";
 in
+
 {
   environment = {
     # List packages installed in system profile. To search by name, run:

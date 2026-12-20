@@ -10,10 +10,8 @@
     ./hardware-configuration.nix
   ];
 
-  boot = {
-    # Use the latest kernel.
-    kernelPackages = pkgs.linuxPackages_latest;
-  };
+  # Use the latest kernel.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # CONSOLE
   # Configure console keymap
