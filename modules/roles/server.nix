@@ -15,12 +15,6 @@
       dates = "weekly";
       options = "--delete-older-than 30d";
     };
-
-    # Deploys from the Mac: copying the build over needs a trusted user
-    settings.trusted-users = [
-      "root"
-      "@wheel"
-    ];
   };
 
   # Enable the OpenSSH daemon.
