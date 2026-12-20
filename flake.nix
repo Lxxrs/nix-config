@@ -18,6 +18,14 @@
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
+      checks = {
+        x86_64-linux = {
+          t480 = self.nixosConfigurations.t480.config.system.build.toplevel;
+          latitude-7490 = self.nixosConfigurations.latitude-7490.config.system.build.toplevel;
+        };
+        aarch64-darwin.m3-air = self.darwinConfigurations.m3-air.system;
+      };
+
       # MacBook - Build darwin flake using:
       # $ darwin-rebuild build --flake ~/nix-config#m3-air
       darwinConfigurations."m3-air" = nix-darwin.lib.darwinSystem {
