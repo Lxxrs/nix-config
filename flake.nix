@@ -42,6 +42,7 @@
         specialArgs = { inherit inputs self; };
         modules = [
           ./modules/common
+          ./modules/nixos
           ./modules/roles/workstation.nix
         ];
       };
@@ -53,6 +54,7 @@
         specialArgs = { inherit inputs self; };
         modules = [
           ./modules/common
+          ./modules/nixos
           ./modules/roles/workstation.nix
         ];
       };
