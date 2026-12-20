@@ -22,6 +22,7 @@ name = "nixfmt (format)"
 entry = "nixfmt"
 language = "system"
 files = '\.nix$'
+exclude = 'hardware-configuration\.nix$'
 
 [[repos.hooks]]
 id = "statix"
@@ -37,6 +38,7 @@ name = "deadnix (unused code)"
 entry = "deadnix --fail"
 language = "system"
 files = '\.nix$'
+exclude = 'hardware-configuration\.nix$'
 
 # Evaluates all three hosts (via the `checks` output in flake.nix) and the
 # formatter for every system. Nothing is built. Takes ~20 s, so it runs
