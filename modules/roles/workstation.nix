@@ -3,7 +3,6 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    # paste everything under "Workstations only" here (CLI, Dev, Nix tooling, GUI apps, Misc)
     # CLI
     asciiquarium
     ast-grep
@@ -39,6 +38,11 @@
     nixfmt-tree
     rom
     statix
+
+    # Secrets (sops-nix): edit with `sops edit <file>`, ssh-to-age converts host keys
+    age
+    sops
+    ssh-to-age
 
     # GUI apps
     anki-bin
