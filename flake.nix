@@ -32,6 +32,7 @@
         specialArgs = { inherit inputs self; };
         modules = [
           ./modules/common
+          ./modules/darwin
           ./modules/roles/workstation.nix
         ];
       };
