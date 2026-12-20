@@ -81,6 +81,18 @@ in
           isDefault = true;
         }
       ];
+      # JSON files in ./dashboards. Edit them there: changes made in the UI aren't saved.
+      # Node Exporter Full/BSD come from github.com/rfmoz/grafana-dashboards (commit 379822b).
+      dashboards.settings.providers = [
+        {
+          name = "homelab";
+          # Copied on its own, so the system doesn't depend on the rest of the repo.
+          options.path = builtins.path {
+            path = ./dashboards;
+            name = "grafana-dashboards";
+          };
+        }
+      ];
     };
   };
 
