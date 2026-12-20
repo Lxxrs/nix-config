@@ -191,6 +191,21 @@ ssh -t latitude-7490 sudo fwupdmgr update
 
 With Secure Boot on, BIOS updates through fwupd may be refused, because its EFI helper isn't signed with my keys. Then use Dell's own update path (F12 boot menu or a USB stick). After a BIOS update, check that the next boot still unlocks without the passphrase, and enroll the TPM again if it doesn't.
 
+## Secrets
+
+Encrypted with sops, decrypted on the host by sops-nix into `/run/secrets/<name>` (RAM only).
+
+- `.sops.yaml`: which keys can decrypt which file
+- `hosts/<host>/secrets.yaml`: the encrypted secrets (safe to commit)
+- `hosts/<host>/sops.nix`: which secrets the host gets
+
+Keys: my age key on the Mac (`~/Library/Application Support/sops/age/keys.txt`, backup in Bitwarden) and each host's `/etc/ssh/ssh_host_ed25519_key`.
+
+- Edit (from the repo root): `sops edit hosts/latitude-7490/secrets.yaml`
+- Use a secret: declare `sops.secrets."name" = { owner = "…"; };` and point the service at `config.sops.secrets."name".path`
+- New host or reinstall (new host key): get the recipient with `ssh <host> cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age`, update `.sops.yaml`, then `sops updatekeys hosts/<host>/secrets.yaml`
+- Lost Mac key: restore it from Bitwarden. Without it, secrets can't be edited, only replaced.
+
 ## Dev
 
 ```sh
