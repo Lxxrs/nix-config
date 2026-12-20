@@ -9,6 +9,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./secure-boot.nix
+    ./sops.nix
   ];
 
   boot = {
