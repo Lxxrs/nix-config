@@ -13,29 +13,22 @@
 
     # Packages for every host.
     systemPackages = with pkgs; [
+
+      # --- Workstations only (moves to modules/roles/workstation.nix) ---
+
       # CLI
       asciiquarium
       ast-grep
-      bat
       broot
-      btop
-      curl
       fastfetch
-      fd
-      fish
       fish-lsp
-      fzf
       gh
-      git
       git-cliff
       git-filter-repo
       jujutsu
       just
-      jq
-      lsd
       pdfminer
       stow
-      zoxide
 
       # Dev
       astro-language-server
@@ -53,7 +46,6 @@
 
       # Nix tooling
       deadnix
-      dix
       nixd
       nixfmt
       nixfmt-tree
@@ -78,27 +70,40 @@
       luarocks
       lua-language-server
       minikube
-      mtr
-      neovim
       nmap
       obsidian
       openlogi
       opentofu
       pnpm
-      ripgrep
-      starship
       thunderbird
-      tig
-      tlrc
-      tree
       tshark
       typst
       uv
       vscodium
-      wget
-      yq
       yt-dlp
       zig
+
+      # --- Every host, servers too (moves to modules/common/default.nix) ---
+      bat
+      btop
+      curl
+      dix
+      fd
+      fish
+      fzf
+      git
+      jq
+      lsd
+      mtr
+      neovim
+      ripgrep
+      starship
+      tig
+      tlrc
+      tree
+      wget
+      yq
+      zoxide
     ];
 
     variables = {
