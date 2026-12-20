@@ -14,10 +14,6 @@
     # The host decrypts with /etc/ssh/ssh_host_ed25519_key (the default when
     # openssh is enabled), so no extra key has to be copied to the machine.
 
-    secrets = {
-      # Owned by root for now; the monitoring step hands them to the grafana user.
-      "grafana/secret_key" = { };
-      "grafana/admin_password" = { };
-    };
+    # Each secret is declared next to the service that uses it (e.g. monitoring.nix).
   };
 }

@@ -1,0 +1,89 @@
+# Monitoring: Prometheus collects metrics, Grafana shows them.
+# Grafana: http://192.168.178.7:3000, user "lars", password in Bitwarden.
+# Prometheus and the exporters only listen on localhost.
+{ config, ... }:
+let
+  inherit (config.services.prometheus) exporters;
+  inherit (config.sops) secrets;
+
+  # Scrape an exporter on this host and label it with the hostname.
+  localJob = name: port: {
+    job_name = name;
+    static_configs = [
+      {
+        targets = [ "127.0.0.1:${toString port}" ];
+        labels.instance = config.networking.hostName;
+      }
+    ];
+  };
+in
+{
+  sops.secrets = {
+    "grafana/secret_key" = {
+      owner = "grafana";
+      restartUnits = [ "grafana.service" ];
+    };
+    "grafana/admin_password" = {
+      owner = "grafana";
+      restartUnits = [ "grafana.service" ];
+    };
+  };
+
+  services.prometheus = {
+    enable = true;
+    listenAddress = "127.0.0.1";
+    retentionTime = "90d";
+    globalConfig.scrape_interval = "15s";
+
+    exporters = {
+      # CPU, RAM, disks, network, temperatures, systemd units
+      node = {
+        enable = true;
+        listenAddress = "127.0.0.1";
+        enabledCollectors = [ "systemd" ];
+      };
+      # SSD health (SMART)
+      smartctl = {
+        enable = true;
+        listenAddress = "127.0.0.1";
+      };
+    };
+
+    scrapeConfigs = [
+      (localJob "node" exporters.node.port)
+      (localJob "smartctl" exporters.smartctl.port)
+    ];
+  };
+
+  services.grafana = {
+    enable = true;
+    settings = {
+      server = {
+        http_addr = "0.0.0.0";
+        http_port = 3000;
+      };
+      security = {
+        admin_user = "lars";
+        # Grafana reads these files at startup, so the values never enter the Nix store.
+        admin_password = "$__file{${secrets."grafana/admin_password".path}}";
+        secret_key = "$__file{${secrets."grafana/secret_key".path}}";
+      };
+    };
+
+    provision = {
+      enable = true;
+      datasources.settings.datasources = [
+        {
+          name = "Prometheus";
+          type = "prometheus";
+          uid = "prometheus";
+          url = "http://127.0.0.1:${toString config.services.prometheus.port}";
+          isDefault = true;
+        }
+      ];
+    };
+  };
+
+  # Grafana is reachable from the LAN; Prometheus and the exporters stay local.
+  networking.firewall.allowedTCPPorts = [ config.services.grafana.settings.server.http_port ];
+}
