@@ -28,19 +28,6 @@
         };
       };
     };
-
-    # No editing the boot command line, otherwise anyone at the keyboard gets root via init=/bin/sh
-    loader.systemd-boot.editor = false;
-
-    # Keep only the last 10 versions in the boot menu, so /boot doesn't fill up
-    loader.systemd-boot.configurationLimit = 10;
-  };
-
-  # Delete versions older than 30 days, once a week
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
   };
 
   networking.hostName = "latitude-7490"; # Define your hostname.
@@ -125,26 +112,12 @@
 
   # List services that you want to enable:
 
-  # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    settings.PasswordAuthentication = false;
-    settings.PermitRootLogin = "no";
-  };
   users.users.lars.openssh.authorizedKeys.keys = [
     "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBJ8ftViSxVjffCFqT30oQADQucr1FiCw3VCp1F9aqRjhg031YEg7mlAFZrizvYvJwXr0QuQnDgPPU0Wa45CfWh1Hy2gZhqGTtTWTMhfYVqGdAPwZbnwZG/WgzrAb+WgMw=="
   ];
 
   # keep runnign with the lid closed
   services.logind.settings.Login.HandleLidSwitch = "ignore";
-
-  # Never sleep
-  systemd.sleep.settings.Sleep = {
-    AllowSuspend = false;
-    AllowHibernation = false;
-    AllowHybridSleep = false;
-    AllowSuspendThenHibernate = false;
-  };
 
   # Battery: hold it at 50-55 % (the lowest Dell allows). TLP also switches the mode to Custom.
   services.tlp = {
@@ -165,12 +138,6 @@
     percentageCritical = 15;
     percentageAction = 10;
   };
-
-  # Deploys from the Mac: copying the build over needs a trusted user
-  nix.settings.trusted-users = [
-    "root"
-    "@wheel"
-  ];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
