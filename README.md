@@ -5,8 +5,8 @@ Nix flake for my machines.
 | Host            | Machine            | System             | Role        | nixpkgs            | Config                                          |
 | --------------- | ------------------ | ------------------ | ----------- | ------------------ | ----------------------------------------------- |
 | `m3-air`        | MacBook Air M3     | macOS + nix-darwin | workstation | `nixpkgs-unstable` | [`hosts/m3-air/`](hosts/m3-air/)                |
-| `t480`          | ThinkPad T480      | NixOS              | workstation | `nixpkgs-unstable` | [`hosts/t480/`](hosts/t480/)                    |
-| `latitude-7490` | Dell Latitude 7490 | NixOS (headless)   | server      | `nixpkgs-unstable` | [`hosts/latitude-7490/`](hosts/latitude-7490/)  |
+| `t480`          | ThinkPad T480      | NixOS              | workstation | `nixos-unstable`   | [`hosts/t480/`](hosts/t480/)                    |
+| `latitude-7490` | Dell Latitude 7490 | NixOS (headless)   | server      | `nixos-26.11`      | [`hosts/latitude-7490/`](hosts/latitude-7490/)  |
 
 ## Layout
 
