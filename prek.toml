@@ -51,3 +51,11 @@ language = "system"
 files = '(\.nix|flake\.lock)$'
 pass_filenames = false
 stages = ["pre-push"]
+
+# Refuse to commit a secrets file that sops has not encrypted.
+[[repos.hooks]]
+id = "sops-encrypted"
+name = "sops (secrets are encrypted)"
+entry = '''sh -c 'for f in "$@"; do grep -q "^sops:" "$f" || { echo "$f is not encrypted with sops"; exit 1; }; done' sh'''
+language = "system"
+files = 'secrets\.yaml$'
