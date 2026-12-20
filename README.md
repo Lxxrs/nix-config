@@ -154,11 +154,19 @@ ssh latitude-7490 readlink /run/booted-system/kernel /run/current-system/kernel
 ssh -t latitude-7490 sudo reboot
 ```
 
-#### Disk unlock with the TPM
+#### Secure Boot and disk unlock
 
-Both LUKS drives (root and swap) unlock with the TPM at boot, so the latitude reboots without anyone at the keyboard. The passphrase still works as a fallback. The key is bound to PCR 7 (Secure Boot state).
+Secure Boot is on, with my own keys via [lanzaboote](https://github.com/nix-community/lanzaboote) (`secure-boot.nix`). The firmware only boots images signed with these keys, plus Microsoft's for firmware parts. The keys live in `/var/lib/sbctl` on the latitude, readable only by root. They're never in this repo.
 
-If it suddenly asks for the passphrase again (Secure Boot toggled, some firmware updates), type it at the laptop once, then enroll again:
+Both LUKS drives (root and swap) unlock with the TPM at boot, so the latitude reboots without anyone at the keyboard. The passphrase still works as a fallback. The TPM key is bound to PCR 7, which reflects the Secure Boot state and the enrolled keys: if Secure Boot is turned off or other keys are enrolled, the TPM refuses and the passphrase is needed.
+
+```sh
+# Secure Boot on, own keys enrolled?
+ssh -t latitude-7490 sudo sbctl status       # Setup Mode: ✓ Disabled, Secure Boot: ✓ Enabled
+ssh -t latitude-7490 sudo sbctl verify       # everything signed, except files starting with kernel-
+```
+
+If it suddenly asks for the passphrase again (Secure Boot settings changed, some BIOS updates), type it at the laptop once, then enroll again:
 
 ```sh
 ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/55abd943-c4ed-4b66-941a-d0bedc299cdd
@@ -170,6 +178,8 @@ ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=aut
 ssh -t latitude-7490 sudo systemd-cryptenroll /dev/disk/by-uuid/55abd943-c4ed-4b66-941a-d0bedc299cdd
 ```
 
+If it doesn't boot with Secure Boot on: turn Secure Boot off in the BIOS (F2). It then boots as before, and the enrolled keys stay. After a reinstall, create new keys with `sbctl create-keys` and enroll them again: BIOS → Secure Boot → Expert Key Management → delete only the PK (Setup Mode), then `sbctl enroll-keys --microsoft`.
+
 #### Firmware updates
 
 fwupd refreshes the list of available firmware by itself; installing stays manual:
@@ -179,7 +189,7 @@ ssh -t latitude-7490 fwupdmgr get-updates
 ssh -t latitude-7490 sudo fwupdmgr update
 ```
 
-After a BIOS update, check that the next boot still unlocks without the passphrase.
+With Secure Boot on, BIOS updates through fwupd may be refused, because its EFI helper isn't signed with my keys. Then use Dell's own update path (F12 boot menu or a USB stick). After a BIOS update, check that the next boot still unlocks without the passphrase, and enroll the TPM again if it doesn't.
 
 ## Dev
 
