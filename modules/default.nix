@@ -115,7 +115,7 @@
     # Automatic cleanup using garbage collection
     gc = {
       automatic = true;
-      options = "--delete-older-than 10d";
+      options = lib.mkDefault "--delete-older-than 10d";
     };
 
     optimise = {
