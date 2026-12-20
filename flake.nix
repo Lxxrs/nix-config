@@ -34,6 +34,7 @@
           ./modules/common
           ./modules/darwin
           ./modules/roles/workstation.nix
+          ./hosts/m3-air/configuration.nix
         ];
       };
 
@@ -46,6 +47,7 @@
           ./modules/nixos
           ./modules/roles/workstation.nix
           ./modules/roles/desktop.nix
+          ./hosts/t480/configuration.nix
         ];
       };
 
@@ -58,6 +60,7 @@
           ./modules/common
           ./modules/nixos
           ./modules/roles/workstation.nix
+          ./hosts/latitude-7490/configuration.nix
         ];
       };
 
