@@ -75,9 +75,6 @@
   #   enableSSHSupport = true;
   # };
 
-  # SECURITY
-  security.rtkit.enable = true;
-
   # SERVICES
   services = {
     # Enable the GNOME Desktop Environment.
@@ -86,27 +83,6 @@
 
     # Enable the OpenSSH daemon.
     # openssh.enable = true;
-
-    # Enable CUPS to print documents.
-    printing.enable = true;
-
-    # Enable sound with pipewire.
-    pipewire = {
-      enable = true;
-      alsa = {
-        enable = true;
-        support32Bit = true;
-      };
-      pulse.enable = true;
-      # If you want to use JACK applications, uncomment this
-      #jack.enable = true;
-
-      # use the example session manager (no others are packaged yet so this is enabled by default,
-      # no need to redefine it in your config for now)
-      #media-session.enable = true;
-    };
-
-    pulseaudio.enable = false;
 
     xserver = {
       # Enable the X11 windowing system.

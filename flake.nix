@@ -44,6 +44,7 @@
           ./modules/common
           ./modules/nixos
           ./modules/roles/workstation.nix
+          ./modules/roles/desktop.nix
         ];
       };
 
