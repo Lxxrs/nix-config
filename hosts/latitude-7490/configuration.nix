@@ -72,6 +72,10 @@
   ];
 
   services = {
+
+    # Firmware updates with fwupdmgr (installing stays manual) - re-enroll the TPM after a BIOS update
+    fwupd.enable = true;
+
     # keep runnign with the lid closed
     logind.settings.Login.HandleLidSwitch = "ignore";
 
