@@ -13,10 +13,6 @@
   # Use the latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # CONSOLE
-  # Configure console keymap
-  console.keyMap = "de-latin1-nodeadkeys";
-
   # ENVIRONMENT
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -94,23 +90,6 @@
 
       # Enable touchpad support (enabled default in most desktopManager).
       # xserver.libinput.enable = true;
-    };
-  };
-
-  # USERS
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users = {
-    lars = {
-      isNormalUser = true;
-      description = "lars";
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-      ];
-      #packages = with pkgs; [
-      # thunderbird
-      #];
-      shell = pkgs.fish;
     };
   };
 

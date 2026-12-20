@@ -3,5 +3,6 @@
   imports = [
     ./boot.nix
     ./locale.nix
+    ./users.nix
   ];
 }

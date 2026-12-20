@@ -1,4 +1,8 @@
 {
+  # Configure console keymap
+  # German keyboard on the text console, without dead keys (~ ^ ` type straight away)
+  console.keyMap = "de-latin1-nodeadkeys";
+
   # Select internationalisation properties.
   i18n = {
     # English system language,

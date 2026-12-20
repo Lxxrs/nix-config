@@ -40,19 +40,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # Configure console keymap
-  console.keyMap = "de";
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."lars" = {
-    isNormalUser = true;
-    description = "lars";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-  };
-
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
