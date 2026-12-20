@@ -55,6 +55,7 @@
       "opencode-desktop"
       "orbstack" # newer than nixpkg - https://repology.org/project/orbstack/versions
       "podman-desktop"
+      "proton-pass"
       "puremac"
       "raspberry-pi-imager" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=rpi-imager#show=rpi-imager
       "rectangle"
@@ -64,6 +65,7 @@
       "tailscale-app"
       "tor-browser"
       "vivaldi" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=vivaldi#show=vivaldi
+      "vlc"
       "zen" # not available as nixpkg
     ];
 
