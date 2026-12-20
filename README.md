@@ -86,7 +86,53 @@ nix flake update --flake ~/nix-config && nixos-rebuild build --flake ~/nix-confi
 sudo nixos-rebuild switch --rollback
 ```
 
+### Latitude 7490
+
+```sh
+nix flake update --flake ~/nix-config
+```
+
+#### deploy-latitude
+
+shell alias for `nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec`
+
+```sh
+# build on the latitude and try it. It stays active until the next reboot, so a reboot undoes it. Run switch once it works
+deploy-latitude test
+# like `nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec test`
+```
+
+``` sh
+deploy-latitude switch
+# like nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec switch
+```
+
+```sh
+# takes effect at the next reboot (ssh latitude-7490 sudo reboot)
+deploy-latitude boot
+```
+
+```sh
+# undo the last deploy
+deploy-latitude --rollback switch
+```
+
+```sh
+# check, if the kernel changed
+ssh latitude-7490 readlink /run/booted-system/kernel /run/current-system/kernel
+```
+
+```sh
+# if the kernels differ, reboot
+ssh -t latitude-7490 sudo reboot
+```
+
 ## Dev
+
+```sh
+# flake check
+nix flake check --all-systems --no-build
+```
 
 ```sh
 # format all nix files
