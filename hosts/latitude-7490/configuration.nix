@@ -40,42 +40,8 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  services = {
-    # Enable the X11 windowing system.
-    # You can disable this if you're only using the Wayland session.
-    xserver.enable = true;
-
-    # Enable the KDE Plasma Desktop Environment.
-    displayManager.sddm.enable = true;
-    desktopManager.plasma6.enable = true;
-  };
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "de";
-    variant = "";
-  };
-
   # Configure console keymap
   console.keyMap = "de";
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    # jack.enable = true;
-  };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."lars" = {
@@ -85,20 +51,11 @@
       "networkmanager"
       "wheel"
     ];
-    packages = with pkgs; [
-      kdePackages.kate
-      #  thunderbird
-    ];
   };
-
-  # Install firefox.
-  programs.firefox.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
     ghostty.terminfo
   ];
 
@@ -110,33 +67,31 @@
   #   enableSSHSupport = true;
   # };
 
-  # List services that you want to enable:
-
   users.users.lars.openssh.authorizedKeys.keys = [
     "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBJ8ftViSxVjffCFqT30oQADQucr1FiCw3VCp1F9aqRjhg031YEg7mlAFZrizvYvJwXr0QuQnDgPPU0Wa45CfWh1Hy2gZhqGTtTWTMhfYVqGdAPwZbnwZG/WgzrAb+WgMw=="
   ];
 
-  # keep runnign with the lid closed
-  services.logind.settings.Login.HandleLidSwitch = "ignore";
+  services = {
+    # keep runnign with the lid closed
+    logind.settings.Login.HandleLidSwitch = "ignore";
 
-  # Battery: hold it at 50-55 % (the lowest Dell allows). TLP also switches the mode to Custom.
-  services.tlp = {
-    enable = true;
-    settings = {
-      START_CHARGE_THRESH_BAT0 = 50;
-      STOP_CHARGE_THRESH_BAT0 = 55;
+    # Battery: hold it at 50-55 % (the lowest Dell allows). TLP also switches the mode to Custom.
+    tlp = {
+      enable = true;
+      settings = {
+        START_CHARGE_THRESH_BAT0 = 50;
+        STOP_CHARGE_THRESH_BAT0 = 55;
+      };
     };
-  };
-  # Plasma turns this on, and NixOS won't run it together with TLP
-  services.power-profiles-daemon.enable = false;
 
-  # Long power cut: shut down cleanly at 10 % instead of running the battery flat
-  services.upower = {
-    enable = true;
-    criticalPowerAction = "PowerOff";
-    percentageLow = 25;
-    percentageCritical = 15;
-    percentageAction = 10;
+    # Long power cut: shut down cleanly at 10 % instead of running the battery flat
+    upower = {
+      enable = true;
+      criticalPowerAction = "PowerOff";
+      percentageLow = 25;
+      percentageCritical = 15;
+      percentageAction = 10;
+    };
   };
 
   # Open ports in the firewall.

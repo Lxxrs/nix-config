@@ -59,7 +59,6 @@
         modules = [
           ./modules/common
           ./modules/nixos
-          ./modules/roles/workstation.nix
           ./modules/roles/server.nix
           ./hosts/latitude-7490/configuration.nix
         ];
