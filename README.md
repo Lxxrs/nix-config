@@ -158,7 +158,7 @@ ssh -t latitude-7490 sudo reboot
 
 Secure Boot is on, with my own keys via [lanzaboote](https://github.com/nix-community/lanzaboote) (`secure-boot.nix`). The firmware only boots images signed with these keys, plus Microsoft's for firmware parts. The keys live in `/var/lib/sbctl` on the latitude, readable only by root. They're never in this repo.
 
-Both LUKS drives (root and swap) unlock with the TPM at boot, so the latitude reboots without anyone at the keyboard. The passphrase still works as a fallback. The TPM key is bound to PCR 7, which reflects the Secure Boot state and the enrolled keys: if Secure Boot is turned off or other keys are enrolled, the TPM refuses and the passphrase is needed.
+Both LUKS drives (root and swap) unlock with the TPM at boot, so the latitude reboots without anyone at the keyboard. The passphrase still works as a fallback. The TPM key is bound to PCR 0 (firmware code) and PCR 7 (Secure Boot state and enrolled keys): after a BIOS update, with Secure Boot turned off or with other keys enrolled, the TPM refuses and the passphrase is needed.
 
 ```sh
 # Secure Boot on, own keys enrolled?
@@ -166,11 +166,11 @@ ssh -t latitude-7490 sudo sbctl status       # Setup Mode: ✓ Disabled, Secure 
 ssh -t latitude-7490 sudo sbctl verify       # everything signed, except files starting with kernel-
 ```
 
-If it suddenly asks for the passphrase again (Secure Boot settings changed, some BIOS updates), type it at the laptop once, then enroll again:
+If it asks for the passphrase again (after every BIOS update, or Secure Boot settings changed), type it at the laptop once, then enroll again:
 
 ```sh
-ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/55abd943-c4ed-4b66-941a-d0bedc299cdd
-ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a
+ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-uuid/55abd943-c4ed-4b66-941a-d0bedc299cdd
+ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a
 ```
 
 ```sh
