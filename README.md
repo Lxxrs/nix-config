@@ -2,33 +2,58 @@
 
 Nix flake for my machines.
 
-| Host     | Machine            | System             | Config                            |
-| -------- | ------------------ | ------------------ | --------------------------------  |
-| `m3-air` | MacBook Air M3     | macOS + nix-darwin | [`hosts/m3-air/`](hosts/m3-air/)  |
-| `t480`   | ThinkPad T480      | NixOS              | [`hosts/t480/`](hosts/t480/)      |
-
-Shared packages and settings live in
-[`modules/default.nix`](modules/default.nix).
+| Host            | Machine            | System             | Role        | nixpkgs            | Config                                          |
+| --------------- | ------------------ | ------------------ | ----------- | ------------------ | ----------------------------------------------- |
+| `m3-air`        | MacBook Air M3     | macOS + nix-darwin | workstation | `nixpkgs-unstable` | [`hosts/m3-air/`](hosts/m3-air/)                |
+| `t480`          | ThinkPad T480      | NixOS              | workstation | `nixpkgs-unstable` | [`hosts/t480/`](hosts/t480/)                    |
+| `latitude-7490` | Dell Latitude 7490 | NixOS (headless)   | server      | `nixpkgs-unstable` | [`hosts/latitude-7490/`](hosts/latitude-7490/)  |
 
 ## Layout
 
 ```sh
 .
-├── flake.nix                  # inputs and outputs
-├── flake.lock                 # pinned versions of every input
+├── flake.nix                      # inputs, outputs, which modules each host gets
+├── flake.lock                     # pinned versions of every input
+├── prek.toml                      # git hooks: format + lint on commit, flake check on push
 ├── modules/
-│   └── default.nix           # shared packages + settings
+│   ├── common/                    # every host (macOS + NixOS, workstation + server)
+│   │   ├── default.nix            #   small CLI set, time zone
+│   │   ├── nix.nix                #   flakes, garbage collection, store optimisation
+│   │   └── shell.nix              #   fish, EDITOR, abbreviations
+│   ├── darwin/                    # every Mac
+│   │   ├── default.nix            #   TouchID for sudo, gc schedule, config revision
+│   │   ├── defaults.nix           #   macOS settings: Dock, Finder, keyboard
+│   │   └── homebrew.nix           #   brews, casks, Mac App Store apps
+│   ├── nixos/                     # every NixOS host
+│   │   ├── boot.nix               #   systemd-boot
+│   │   ├── locale.nix             #   English language, German formats and keymap
+│   │   └── users.nix              #   my user (fish as shell)
+│   └── roles/
+│       ├── workstation.nix        # machines I sit in front of: GUI apps, dev tools, fonts
+│       ├── desktop.nix            # NixOS with a screen: sound (pipewire), printing
+│       └── server.nix             # headless: SSH keys only, watchdog, no docs, never sleep, weekly gc
 └── hosts/
-    ├── m3-air/
-    │   └── configuration.nix  # Mac-only packages, Homebrew, macOS defaults
-    └── t480/
-        ├── configuration.nix  # NixOS only packages and settings
-        └── hardware-configuration.nix   # generated, don't edit by hand
+    ├── m3-air/configuration.nix   # Mac-only packages, deploy alias, SSH to the latitude
+    ├── t480/
+    │   ├── configuration.nix      # GNOME, Steam, containers, host packages
+    │   └── hardware-configuration.nix    # generated, don't edit by hand
+    └── latitude-7490/
+        ├── configuration.nix      # disk encryption + TPM, battery, lid, fwupd
+        └── hardware-configuration.nix    # generated, don't edit by hand
 ```
 
-A package goes in `modules/default.nix` when both machines should have it,
-otherwise in the host's `configuration.nix`. On the Mac, prefer nixpkgs and
-fall back to Homebrew only when nixpkgs has no macOS build.
+| Host            | common | darwin | nixos | workstation | desktop | server |
+| --------------- | :----: | :----: | :---: | :---------: | :-----: | :----: |
+| `m3-air`        |   ✓    |   ✓    |       |      ✓      |         |        |
+| `t480`          |   ✓    |        |   ✓   |      ✓      |    ✓    |        |
+| `latitude-7490` |   ✓    |        |   ✓   |             |         |   ✓    |
+
+### Where does something go?
+
+1. `modules/common/` only holds what **every** host needs, the server included. If only machines with a screen need it, it goes in a role.
+2. Roles decide what a host *is*. A host file only holds hardware and things true for that one machine.
+3. A shared module sets values a host may override with `lib.mkDefault`. A host sets plain values.
+4. On the Mac, prefer nixpkgs. Fall back to Homebrew only when nixpkgs has no macOS build or is clearly behind, and say why in a comment.
 
 ## Quick Start
 
@@ -59,7 +84,7 @@ nix flake update --flake ~/nix-config && darwin-rebuild build --flake ~/nix-conf
 sudo darwin-rebuild --rollback
 ```
 
-### Thinkpad
+### ThinkPad
 
 ```sh
 # Update
@@ -88,56 +113,103 @@ sudo nixos-rebuild switch --rollback
 
 ### Latitude 7490
 
-```sh
-nix flake update --flake ~/nix-config
-```
+Headless server, deployed from the Mac. It builds on the latitude itself.
 
-#### deploy-latitude
-
-shell alias for `nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec`
+`deploy-latitude` is a shell alias on the Mac for `nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec`. Add the action at the end:
 
 ```sh
-# build on the latitude and try it. It stays active until the next reboot, so a reboot undoes it. Run switch once it works
+# Try it: active right away, but a reboot undoes it (no boot entry). Run switch once it works
 deploy-latitude test
-# like `nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec test`
-```
-
-``` sh
-deploy-latitude switch
-# like nixos-rebuild --flake ~/nix-config#latitude-7490 --target-host latitude-7490 --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes --no-reexec switch
 ```
 
 ```sh
-# takes effect at the next reboot (ssh latitude-7490 sudo reboot)
+# Apply for good
+deploy-latitude switch
+```
+
+```sh
+# Takes effect at the next reboot
 deploy-latitude boot
 ```
 
 ```sh
-# undo the last deploy
+# Undo the last deploy
 deploy-latitude --rollback switch
 ```
 
 ```sh
-# check, if the kernel changed
-ssh latitude-7490 readlink /run/booted-system/kernel /run/current-system/kernel
+# What changed: after test (running vs. booted version) / after switch (last generation)
+ssh -t latitude-7490 dix diff /run/booted-system /run/current-system
+ssh -t latitude-7490 dix last
 ```
 
 ```sh
-# if the kernels differ, reboot
+# Any failed services?
+ssh latitude-7490 systemctl --failed
+```
+
+```sh
+# Did the kernel change? If the two paths differ, reboot
+ssh latitude-7490 readlink /run/booted-system/kernel /run/current-system/kernel
 ssh -t latitude-7490 sudo reboot
 ```
+
+#### Disk unlock with the TPM
+
+Both LUKS drives (root and swap) unlock with the TPM at boot, so the latitude reboots without anyone at the keyboard. The passphrase still works as a fallback. The key is bound to PCR 7 (Secure Boot state).
+
+If it suddenly asks for the passphrase again (Secure Boot toggled, some firmware updates), type it at the laptop once, then enroll again:
+
+```sh
+ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/55abd943-c4ed-4b66-941a-d0bedc299cdd
+ssh -t latitude-7490 sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/25e69b27-23eb-4fd8-8093-34482c052c6a
+```
+
+```sh
+# List the key slots of a drive: should show password + tpm2
+ssh -t latitude-7490 sudo systemd-cryptenroll /dev/disk/by-uuid/55abd943-c4ed-4b66-941a-d0bedc299cdd
+```
+
+#### Firmware updates
+
+fwupd refreshes the list of available firmware by itself; installing stays manual:
+
+```sh
+ssh -t latitude-7490 fwupdmgr get-updates
+ssh -t latitude-7490 sudo fwupdmgr update
+```
+
+After a BIOS update, check that the next boot still unlocks without the passphrase.
 
 ## Dev
 
 ```sh
-# flake check
+# Install the git hooks once per clone (format + lint on commit, flake check on push)
+prek install
+```
+
+```sh
+# Evaluate all three hosts, nothing gets built (~20 s)
 nix flake check --all-systems --no-build
 ```
 
 ```sh
-# format all nix files
+# Format all nix files
 nix fmt .
 ```
+
+### Checking a refactor
+
+A refactor (moving code around) must not change any host. Every host has a hash that changes with every setting, package and list order. Record the hashes before and compare after:
+
+```sh
+nix flake check path:. --all-systems --no-build 2>&1 | grep 'evaluated to' > /tmp/before.txt
+# ... refactor ...
+nix flake check path:. --all-systems --no-build 2>&1 | grep 'evaluated to' > /tmp/after.txt
+diff /tmp/before.txt /tmp/after.txt   # no output = nothing changed
+```
+
+`path:.` ignores git, so the Mac's hash doesn't change with every commit (it embeds the git revision otherwise). It also sees untracked files, so `git add` new files before committing. A plain `nix flake check` catches that.
 
 ## Usage
 
