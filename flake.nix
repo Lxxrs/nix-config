@@ -2,7 +2,13 @@
   description = "Lars' nix flake";
 
   inputs = {
+    # nix-darwin workstations
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # NixOS workstations
+    nixos-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # NixOS servers (latest stable release)
+    nixos-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -12,6 +18,8 @@
       self,
       nix-darwin,
       nixpkgs,
+      nixos-unstable,
+      nixos-stable,
       ...
     }:
     {
@@ -40,7 +48,7 @@
 
       # ThinkPad - Build nixOS flake using:
       # sudo nixos-rebuild switch --flake ~/nix-config#t480
-      nixosConfigurations."t480" = nixpkgs.lib.nixosSystem {
+      nixosConfigurations."t480" = nixos-unstable.lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
           ./modules/common
@@ -54,7 +62,7 @@
       # Dell Latitude 7490 - Deploy from the Mac using (fish abbr: deploy-latitude):
       # $ nixos-rebuild switch --flake ~/nix-config#latitude-7490 --target-host latitude-7490 \
       #     --build-host latitude-7490 --sudo --ask-sudo-password --use-substitutes
-      nixosConfigurations."latitude-7490" = nixpkgs.lib.nixosSystem {
+      nixosConfigurations."latitude-7490" = nixos-stable.lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
           ./modules/common
