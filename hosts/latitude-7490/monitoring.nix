@@ -41,6 +41,10 @@ in
       owner = "fritz-exporter";
       restartUnits = [ "prometheus-fritz-exporter.service" ];
     };
+    # Long-lived access token of the "prometheus" user in Home Assistant
+    "homeassistant/token" = {
+      owner = "prometheus";
+    };
   };
 
   services.prometheus = {
@@ -48,6 +52,8 @@ in
     listenAddress = "127.0.0.1";
     retentionTime = "90d";
     globalConfig.scrape_interval = "15s";
+    # The build can't see /run/secrets (Home Assistant's token), so only check the syntax.
+    checkConfig = "syntax-only";
 
     exporters = {
       # CPU, RAM, disks, network, temperatures, systemd units
@@ -128,6 +134,14 @@ in
             replacement = local exporters.snmp.port;
           }
         ];
+      }
+      {
+        job_name = "homeassistant";
+        scrape_interval = "60s";
+        # Home Assistant's own Prometheus integration (the prometheus: entry in configuration.yaml)
+        metrics_path = "/api/prometheus";
+        authorization.credentials_file = secrets."homeassistant/token".path;
+        static_configs = [ (target "raspi5" "192.168.178.2:8123") ];
       }
     ];
   };
