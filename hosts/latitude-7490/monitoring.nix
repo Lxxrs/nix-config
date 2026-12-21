@@ -1,20 +1,21 @@
 # Monitoring: Prometheus collects metrics, Grafana shows them.
 # Grafana: http://192.168.178.7:3000, user "lars", password in Bitwarden.
-# Prometheus and the exporters only listen on localhost.
-{ config, ... }:
+# Prometheus and the exporters on this host only listen on localhost.
+{ config, lib, ... }:
 let
   inherit (config.services.prometheus) exporters;
   inherit (config.sops) secrets;
+  inherit (config.networking) hostName;
 
-  # Scrape an exporter on this host and label it with the hostname.
-  localJob = name: port: {
-    job_name = name;
-    static_configs = [
-      {
-        targets = [ "127.0.0.1:${toString port}" ];
-        labels.instance = config.networking.hostName;
-      }
-    ];
+  # Other machines with a node exporter on port 9100 (name = address).
+  nodeHosts = {
+    opnsense = "192.168.1.1"; # os-node_exporter plugin on the LAN interface
+  };
+
+  # A scrape target with a readable name instead of ip:port.
+  target = name: address: {
+    targets = [ address ];
+    labels.instance = name;
   };
 in
 {
@@ -50,8 +51,17 @@ in
     };
 
     scrapeConfigs = [
-      (localJob "node" exporters.node.port)
-      (localJob "smartctl" exporters.smartctl.port)
+      {
+        job_name = "node";
+        static_configs = [
+          (target hostName "127.0.0.1:${toString exporters.node.port}")
+        ]
+        ++ lib.mapAttrsToList (name: address: target name "${address}:9100") nodeHosts;
+      }
+      {
+        job_name = "smartctl";
+        static_configs = [ (target hostName "127.0.0.1:${toString exporters.smartctl.port}") ];
+      }
     ];
   };
 
