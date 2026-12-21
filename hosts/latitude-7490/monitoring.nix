@@ -1,7 +1,12 @@
 # Monitoring: Prometheus collects metrics, Grafana shows them.
 # Grafana: http://192.168.178.7:3000, user "lars", password in Bitwarden.
 # Prometheus and the exporters on this host only listen on localhost.
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (config.services.prometheus) exporters;
   inherit (config.sops) secrets;
@@ -69,6 +74,15 @@ in
           }
         ];
       };
+      # SNMP: queries network devices (the CRS310) on Prometheus' behalf
+      snmp = {
+        enable = true;
+        listenAddress = "127.0.0.1";
+        # The modules that ship with snmp_exporter, including the "public_v2" login.
+        configurationPath = pkgs.runCommand "snmp.yml" { } ''
+          cp ${pkgs.prometheus-snmp-exporter.src}/snmp.yml $out
+        '';
+      };
     };
 
     scrapeConfigs = [
@@ -88,6 +102,32 @@ in
         # Each scrape asks the FRITZ!Box a lot; the exporter's docs use 60s.
         scrape_interval = "60s";
         static_configs = [ (target "fritzbox" (local exporters.fritz.port)) ];
+      }
+      {
+        job_name = "snmp";
+        scrape_interval = "30s";
+        metrics_path = "/snmp";
+        params = {
+          module = [
+            "system" # uptime
+            "if_mib" # traffic, link status and speed per port
+            "hrDevice" # CPU load
+            "mikrotik" # temperatures, fans
+          ];
+          auth = [ "public_v2" ];
+        };
+        static_configs = [ (target "crs310" "192.168.88.1") ];
+        # Prometheus asks the local SNMP exporter, which then queries the device.
+        relabel_configs = [
+          {
+            source_labels = [ "__address__" ];
+            target_label = "__param_target";
+          }
+          {
+            target_label = "__address__";
+            replacement = local exporters.snmp.port;
+          }
+        ];
       }
     ];
   };
@@ -121,6 +161,7 @@ in
       # JSON files in ./dashboards. Edit them there: changes made in the UI aren't saved.
       # Node Exporter Full/BSD: github.com/rfmoz/grafana-dashboards (commit 379822b)
       # Fritz!Exporter: github.com/pdreker/fritz_exporter, misc/grafana (v4.0.3)
+      # crs310.json: written for this repo
       dashboards.settings.providers = [
         {
           name = "homelab";
