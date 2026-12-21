@@ -175,7 +175,7 @@ in
       # JSON files in ./dashboards. Edit them there: changes made in the UI aren't saved.
       # Node Exporter Full/BSD: github.com/rfmoz/grafana-dashboards (commit 379822b)
       # Fritz!Exporter: github.com/pdreker/fritz_exporter, misc/grafana (v4.0.3)
-      # crs310.json: written for this repo
+      # crs310.json, raspi5.json: written for this repo
       dashboards.settings.providers = [
         {
           name = "homelab";
