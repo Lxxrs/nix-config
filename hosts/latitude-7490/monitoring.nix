@@ -17,6 +17,9 @@ let
     targets = [ address ];
     labels.instance = name;
   };
+
+  # An exporter running on this host.
+  local = port: "127.0.0.1:${toString port}";
 in
 {
   sops.secrets = {
@@ -27,6 +30,11 @@ in
     "grafana/admin_password" = {
       owner = "grafana";
       restartUnits = [ "grafana.service" ];
+    };
+    # Password of the "prometheus" user on the FRITZ!Box
+    "fritzbox/password" = {
+      owner = "fritz-exporter";
+      restartUnits = [ "prometheus-fritz-exporter.service" ];
     };
   };
 
@@ -48,19 +56,38 @@ in
         enable = true;
         listenAddress = "127.0.0.1";
       };
+      # FRITZ!Box: asks its TR-064 interface, logged in as its own user
+      fritz = {
+        enable = true;
+        listenAddress = "127.0.0.1";
+        settings.devices = [
+          {
+            name = "FRITZ!Box 7530 AX";
+            hostname = "192.168.178.1";
+            username = "prometheus";
+            password_file = secrets."fritzbox/password".path;
+          }
+        ];
+      };
     };
 
     scrapeConfigs = [
       {
         job_name = "node";
         static_configs = [
-          (target hostName "127.0.0.1:${toString exporters.node.port}")
+          (target hostName (local exporters.node.port))
         ]
         ++ lib.mapAttrsToList (name: address: target name "${address}:9100") nodeHosts;
       }
       {
         job_name = "smartctl";
-        static_configs = [ (target hostName "127.0.0.1:${toString exporters.smartctl.port}") ];
+        static_configs = [ (target hostName (local exporters.smartctl.port)) ];
+      }
+      {
+        job_name = "fritz";
+        # Each scrape asks the FRITZ!Box a lot; the exporter's docs use 60s.
+        scrape_interval = "60s";
+        static_configs = [ (target "fritzbox" (local exporters.fritz.port)) ];
       }
     ];
   };
@@ -92,7 +119,8 @@ in
         }
       ];
       # JSON files in ./dashboards. Edit them there: changes made in the UI aren't saved.
-      # Node Exporter Full/BSD come from github.com/rfmoz/grafana-dashboards (commit 379822b).
+      # Node Exporter Full/BSD: github.com/rfmoz/grafana-dashboards (commit 379822b)
+      # Fritz!Exporter: github.com/pdreker/fritz_exporter, misc/grafana (v4.0.3)
       dashboards.settings.providers = [
         {
           name = "homelab";
