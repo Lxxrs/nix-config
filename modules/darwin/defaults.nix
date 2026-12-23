@@ -34,13 +34,14 @@
           "/System/Applications/System Settings.app"
           "/System/Applications/Calculator.app"
           "/System/Applications/Utilities/Activity Monitor.app"
-          "/Applications/Nix Apps/Ghostty.app"
-          "/Applications/Rex.app"
-          "/Applications/Nix Apps/VSCodium.app"
           "/Applications/Manet.app"
-          "/Applications/Home Assistant.app"
+          "/Applications/Nix Apps/Ghostty.app"
+          "/Applications/Nix Apps/VSCodium.app"
           "/Applications/Claude.app"
+          "/Applications/Hermes Agent.app"
           "/Applications/Vibe.app"
+          "/Applications/Rex.app"
+          "/Applications/Home Assistant.app"
           "/Applications/Actual.app"
           #
         ];
