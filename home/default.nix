@@ -4,6 +4,9 @@
     ./starship.nix
   ];
 
+  # Original config files, linked as they are
+  xdg.configFile."ghostty/config.ghostty".source = ./ghostty/config.ghostty;
+
   # The home-manager release I started with. Don't change it on updates.
   home.stateVersion = "27.05";
 }
