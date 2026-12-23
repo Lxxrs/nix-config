@@ -1,0 +1,71 @@
+# git-cliff ~ configuration file
+# https://git-cliff.org/docs/configuration
+#
+# Release: git cliff --tag <version> -o CHANGELOG.md
+
+
+[changelog]
+# Text at the top of the changelog.
+header = """
+# Changelog
+
+Built with git-cliff from the commit messages.
+Versions are year.month.counter: 26.12.1 is the first release of December 2026.
+"""
+# A Tera template to be rendered for each release in the changelog.
+# See https://keats.github.io/tera/#getting-started
+body = """
+
+{% if version %}\
+    ## {{ version }} - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+    ## Unreleased
+{% endif %}\
+{% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
+    ### {{ entry.group }}
+    {% for commit in entry.commits %}
+        - {% if commit.scope %}*({{ commit.scope }})* {% endif %}\
+            {% if commit.breaking %}[**breaking**] {% endif %}\
+            {{ commit.message | upper_first }} \
+            ([{{ commit.id | truncate(length=7, end="") }}](<REPO>/commit/{{ commit.id }}))\
+            {% for link in commit.links %} ([{{ link.text }}]({{ link.href }})){% endfor %}\
+    {% endfor %}
+{% endfor %}
+"""
+# Remove leading and trailing whitespaces from the changelog's body.
+trim = true
+# An array of regex based postprocessors to modify the changelog.
+postprocessors = [
+    # Replace the placeholder <REPO> with a URL.
+    { pattern = '<REPO>', replace = "https://codeberg.org/Lxrs/nix-config" },
+]
+
+[git]
+# Parse commits according to the conventional commits specification.
+# See https://www.conventionalcommits.org
+conventional_commits = true
+# Exclude commits that do not match the conventional commits specification.
+filter_unconventional = false
+# Only tags like 26.12.1 are releases.
+tag_pattern = '^[0-9]{2}\.[0-9]{1,2}\.[0-9]+$'
+# Assigns commits to groups. The first match wins, and the changelog keeps this order.
+commit_parsers = [
+    { message = "^(feat|feta)", group = "🚀 Features" },
+    { message = "^fix", group = "🐛 Bug Fixes" },
+    { message = "^perf", group = "⚡ Performance" },
+    { message = "^refactor", group = "🚜 Refactor" },
+    { message = "^(chore|build)\\(deps\\)|^chore\\(flake\\): update", group = "⬆️ Flake Inputs" },
+    { message = "^doc", group = "📚 Documentation" },
+    { message = "^revert", group = "◀️ Revert" },
+    { message = "^style", group = "🎨 Styling" },
+    { message = "^test", group = "🧪 Testing" },
+    { message = "^(chore|build|ci)", group = "⚙️ Miscellaneous Tasks" },
+    { message = ".*", group = "💼 Other" },
+]
+# Turn "Closes #8" in a commit message into a link to the issue.
+link_parsers = [
+    { pattern = "#([0-9]+)", href = "<REPO>/issues/$1" },
+]
+# Order of commits in each group/release within the changelog.
+# Allowed values: newest, oldest
+sort_commits = "oldest"
