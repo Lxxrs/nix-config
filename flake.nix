@@ -4,8 +4,10 @@
   inputs = {
     # nix-darwin workstations
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
     # NixOS workstations
     nixos-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     # NixOS servers (latest stable release)
     nixos-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
@@ -19,6 +21,9 @@
     # Secrets: encrypted in the repo, decrypted on the host (see .sops.yaml)
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixos-stable";
+
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -47,6 +52,7 @@
       darwinConfigurations."m3-air" = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit inputs self; };
         modules = [
+          inputs.home-manager.darwinModules.home-manager
           ./modules/common
           ./modules/darwin
           ./modules/roles/workstation.nix
@@ -59,6 +65,7 @@
       nixosConfigurations."t480" = nixos-unstable.lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
+          inputs.home-manager.nixosModules.home-manager
           ./modules/common
           ./modules/nixos
           ./modules/roles/workstation.nix

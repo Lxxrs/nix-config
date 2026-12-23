@@ -6,6 +6,9 @@
     ./homebrew.nix
   ];
 
+  # home-manager needs to know where my home folder is
+  users.users.lars.home = "/Users/lars";
+
   # Run garbage collection every day at 03:15.
   nix.gc.interval = {
     Hour = 3;

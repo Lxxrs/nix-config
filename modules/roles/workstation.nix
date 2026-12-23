@@ -1,7 +1,15 @@
 # Machines I sit in front of (m3-air, t480): GUI apps, dev tools, fonts.
 # Works on macOS and NixOS.
 { pkgs, ... }:
+
 {
+  # My dotfiles, see home/default.nix
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.lars = ../../home;
+  };
+
   environment.systemPackages = with pkgs; [
     # CLI
     asciiquarium
