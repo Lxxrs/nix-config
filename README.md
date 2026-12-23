@@ -16,6 +16,15 @@ Nix flake for my machines.
 ├── flake.lock                     # pinned versions of every input
 ├── prek.toml                      # git hooks: format + lint on commit, flake check on push
 ├── .sops.yaml                     # which keys can decrypt which secrets file
+├── docs/
+│   ├── decisions/                 # why things are the way they are
+│   └── inspiration.md             # configs and guides this repo learned from
+├── home/                          # my dotfiles on the workstations (home-manager)
+│   ├── default.nix                #   what gets loaded, links to original files
+│   ├── fish.nix, fish/            #   PATH, start-up, completions
+│   ├── ghostty/                   #   original config file
+│   ├── nvim/                      #   original config, live link
+│   └── starship.nix, .toml        #   prompt
 ├── modules/
 │   ├── common/                    # every host (macOS + NixOS, workstation + server)
 │   │   ├── default.nix            #   small CLI set, time zone
@@ -61,7 +70,8 @@ Nix flake for my machines.
 1. `modules/common/` only holds what **every** host needs, the server included. If only machines with a screen need it, it goes in a role.
 2. Roles decide what a host *is*. A host file only holds hardware and things true for that one machine.
 3. A shared module sets values a host may override with `lib.mkDefault`. A host sets plain values.
-4. On the Mac, prefer nixpkgs. Fall back to Homebrew only when nixpkgs has no macOS build or is clearly behind, and say why in a comment.
+4. Settings in my home folder go in `home/`. Programs without a config go in the package list of a role.
+5. On the Mac, prefer nixpkgs. Fall back to Homebrew only when nixpkgs has no macOS build or is clearly behind, and say why in a comment.
 
 ## Quick Start
 
@@ -198,6 +208,23 @@ ssh -t latitude-7490 sudo fwupdmgr update
 ```
 
 With Secure Boot on, BIOS updates through fwupd may be refused, because its EFI helper isn't signed with my keys. Then use Dell's own update path (F12 boot menu or a USB stick). After a BIOS update, check that the next boot still unlocks without the passphrase, and enroll the TPM again if it doesn't.
+
+## Dotfiles
+
+home-manager links the files from `home/` into my home folder on the Mac and the ThinkPad, with every switch. The latitude doesn't get them. Why home-manager: [decision 0007](docs/decisions/0007-manage-dotfiles-with-home-manager.md).
+
+| Program        | How                                               | After a change   |
+| -------------- | ------------------------------------------------- | ---------------- |
+| fish, Starship | Nix options                                       | switch           |
+| Ghostty        | the original file, linked                         | switch           |
+| Neovim         | live link: `~/.config/nvim` is `home/nvim` itself | reopen Neovim    |
+
+- New program: start with its original file, one line under `xdg.configFile` in `home/default.nix`.
+- New language server: `vim.lsp.enable` in `home/nvim/init.lua`, and its package in `modules/roles/workstation.nix`.
+- Update the Neovim plugins with `:lua vim.pack.update()`, then commit `nvim-pack-lock.json`.
+- A program wants to add a line to `config.fish`? It can't. Put the line in `home/fish.nix`.
+- A switch stops with "would be clobbered": a file is in the way that home-manager didn't create. Move it away and switch again.
+- The repo has to be in `~/nix-config`, or the Neovim link points nowhere.
 
 ## Secrets
 
@@ -366,3 +393,11 @@ brew search package-name
 # Mac App Store
 mas search package-name
 ```
+
+## Inspiration
+
+Configs and guides this repo learned from: [docs/inspiration.md](docs/inspiration.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
