@@ -2,6 +2,7 @@
 {
   imports = [
     ./starship.nix
+    ./fish.nix
   ];
 
   # Original config files, linked as they are
