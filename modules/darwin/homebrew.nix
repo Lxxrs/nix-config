@@ -32,7 +32,6 @@
       "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
       "prek" # newer than nixpkg - https://repology.org/project/prek/versions
       "ripgrep" # opencode dependency
-      "tinymist"
       "tree-sitter-cli"
       "typstyle" # newer than nixpkg - https://repology.org/project/typstyle/versions
     ];

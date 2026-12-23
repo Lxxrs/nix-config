@@ -16,7 +16,6 @@
     ast-grep
     broot
     fastfetch
-    fish-lsp
     gh
     git-cliff
     git-filter-repo
@@ -25,18 +24,29 @@
     pdfminer
 
     # Dev
-    astro-language-server
     cargo
     docker
     docker-buildx
     docker-compose
-    docker-language-server
     go
     golangci-lint
-    gopls
     nodejs
     podman
     tytanic
+
+    # Language servers, one for each vim.lsp.enable in home/nvim/init.lua
+    ansible-language-server
+    astro-language-server
+    bash-language-server
+    docker-language-server
+    fish-lsp
+    gopls
+    jinja-lsp
+    lua-language-server
+    ruff
+    tailwindcss-language-server
+    tinymist
+    ty
 
     # Nix tooling
     deadnix
@@ -67,7 +77,6 @@
     k9s
     lua
     luarocks
-    lua-language-server
     minikube
     nmap
     obsidian
