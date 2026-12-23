@@ -51,6 +51,7 @@
       "hermes-desktop" # not available as nixpkg
       "homebrew-app"
       "iina"
+      "linearmouse" # newer than nixpkg
       "logseq"
       "mistral-vibe-app"
       "mullvad-browser"
@@ -64,8 +65,10 @@
       "rectangle"
       "rex-app"
       "signal" # emojis weird on nixpkg
+      "stats" # newer than nixpkg
       "sweet-home3d"
       "tailscale-app"
+      "thaw" # newer than nixpkg
       "tor-browser"
       "vivaldi" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=vivaldi#show=vivaldi
       "vlc"
