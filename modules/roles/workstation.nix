@@ -23,7 +23,6 @@
     jujutsu
     just
     pdfminer
-    stow
 
     # Dev
     astro-language-server
