@@ -112,7 +112,7 @@ require('gitsigns').setup {}
 
 
 
-vim.lsp.enable('ansible')
+vim.lsp.enable('ansiblels')
 vim.lsp.enable('astro')
 vim.lsp.enable('bashls')
 vim.lsp.enable('docker_language_server')
