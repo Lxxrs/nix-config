@@ -11,6 +11,8 @@
     ./secure-boot.nix
     ./sops.nix
     ./monitoring.nix
+    ./probes.nix
+    ./alerts.nix
   ];
 
   boot = {
