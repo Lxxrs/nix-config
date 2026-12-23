@@ -15,13 +15,17 @@
 
     # Formulae to install
     brews = [
+      "antoniorodr/memo/memo"
+      "steipete/tap/remindctl"
       "astro"
       "container" # newer than nixpkg - https://repology.org/project/container/versions
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
       "hermes-agent" # not available as nixpkg
+      "hf"
       "incus" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=incus#show=incus
       "iperf3"
       "lazygit" # v0.66 - newer than nixpkg
+      "llama.cpp"
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
       "opencode"
@@ -69,8 +73,9 @@
       "zen" # not available as nixpkg
     ];
 
-    #taps = [
-    #];
+    taps = [
+      "antoniorodr/memo"
+    ];
 
     masApps = {
       "Home Assistant" = 1099568401;
