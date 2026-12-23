@@ -44,6 +44,8 @@ Nix flake for my machines.
         ├── sops.nix               # sops-nix: decrypts secrets.yaml with the host key
         ├── secrets.yaml           # encrypted secrets
         ├── monitoring.nix         # Prometheus, exporters, Grafana
+        ├── probes.nix             # is it up? websites, services, certificates, domains
+        ├── alerts.nix             # alert rules, Alertmanager → Matrix, healthchecks.io
         ├── dashboards/            # Grafana dashboards as JSON
         └── hardware-configuration.nix    # generated, don't edit by hand
 ```
@@ -212,12 +214,16 @@ Keys: my age key on the Mac (`~/Library/Application Support/sops/age/keys.txt`, 
 - New host or reinstall (new host key): get the recipient with `ssh <host> cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age`, update `.sops.yaml`, then `sops updatekeys hosts/<host>/secrets.yaml`
 - Lost Mac key: restore it from Bitwarden. Without it, secrets can't be edited, only replaced.
 
-| Secret (latitude)        | Used by                                                                 |
-| ------------------------ | ----------------------------------------------------------------------- |
-| `grafana/secret_key`     | Grafana, encrypts what it stores. Never change it.                      |
-| `grafana/admin_password` | Grafana, only at its very first start (see Monitoring)                  |
-| `fritzbox/password`      | fritz exporter, FRITZ!Box user `prometheus`                             |
-| `homeassistant/token`    | Prometheus, long-lived token of the Home Assistant user `prometheus`    |
+| Secret (latitude)                            | Used by                                                                             |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `grafana/secret_key`                         | Grafana, encrypts what it stores. Never change it.                                  |
+| `grafana/admin_password`                     | Grafana, only at its very first start (see Monitoring)                              |
+| `fritzbox/password`                          | fritz exporter, FRITZ!Box user `prometheus`                                         |
+| `homeassistant/token`                        | Prometheus, long-lived token of the Home Assistant user `prometheus`                |
+| `matrix/user`, `matrix/room`, `matrix/token` | matrix-alertmanager: the bot, the room's internal ID, the bot's access token        |
+| `matrix/bridge_secret`                       | Alertmanager → matrix-alertmanager, any random password                             |
+| `healthchecks/uuid`                          | Alertmanager, the last part of the ping URL on healthchecks.io                      |
+| `probes/*`                                   | Prometheus: what to check (see Uptime checks). Private, because this repo is public |
 
 ## Monitoring
 
@@ -253,9 +259,64 @@ Every JSON file in `hosts/latitude-7490/dashboards/` is loaded when Grafana star
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `node-exporter-full.json`, `node-exporter-bsd.json`        | [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards), commit `379822b`  |
 | `fritz-exporter-overview.json`, `fritz-exporter-home.json` | [pdreker/fritz_exporter](https://github.com/pdreker/fritz_exporter) `misc/grafana`, v4.0.3 |
-| `crs310.json`, `raspi5.json`                               | written for this repo                                                                      |
+| `crs310.json`, `raspi5.json`, `status.json`                | written for this repo                                                                      |
 
 To update a pinned dashboard, download it again from a newer commit, look at the diff, commit. Keep the fritz dashboards on the exporter version nixpkgs ships.
+
+### Uptime checks
+
+`probes.nix` checks from the outside whether things answer; the "Status" dashboard shows the result. The names are lists in `secrets.yaml`, because this repo is public:
+
+| List in `secrets.yaml`  | Entries look like              | What is checked                                                      |
+| ----------------------- | ------------------------------ | -------------------------------------------------------------------- |
+| `probes/websites`       | `https://example.com`          | every minute: loads, certificate valid. For public sites             |
+| `probes/services`       | `https://jellyfin.example.com` | the same, for services at home. A login page (401, 403) counts as up |
+| `probes/domains_owned`  | `example.com`                  | every hour: still in the DNS, days until it expires                  |
+| `probes/domains_wanted` | `example.com`                  | every hour: gone from the DNS, so free or about to be                |
+
+```yaml
+# sops edit hosts/latitude-7490/secrets.yaml
+probes:
+    websites: |
+        - targets:
+            - https://example.com
+            - https://www.example.com
+```
+
+- All four lists must exist. An empty one is `[]`.
+- Prometheus notices a changed list by itself after a deploy.
+- A domain with umlauts goes in as punycode (`xn--…`).
+- "Gone from the DNS" also happens when a domain is registered but not in use, so check at the registrar before celebrating. `.de` and some other endings don't publish an expiry date.
+
+### Alerts
+
+Prometheus checks the rules in `alerts.nix` every minute. Alertmanager sends each alert to a Matrix room and "Resolved" when it's over. An alert that keeps firing is repeated every 12 hours (`DomainFree`: every week). If Matrix can't be reached, Alertmanager keeps trying.
+
+| Alert                                                              | Fires when                                                                       |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `TargetDown`                                                       | Prometheus can't scrape a target for 5 minutes                                   |
+| `HostDown`                                                         | a machine without an exporter (`pingHosts`) doesn't answer to ping for 5 minutes |
+| `SiteDown`                                                         | a website or service doesn't load for 5 minutes                                  |
+| `CertificateExpiring`                                              | a certificate has less than 10 days left                                         |
+| `DomainFree`                                                       | a wanted domain is gone from the DNS, twice in a row                             |
+| `OwnDomainGone`, `OwnDomainExpiring`                               | one of my domains is gone from the DNS, or expires within 30 days                |
+| `DomainCheckBroken`                                                | the DNS lookup itself fails for 3 hours                                          |
+| `DiskAlmostFull`, `RaspiDiskAlmostFull`                            | less than 15 % free for 15 minutes                                               |
+| `SmartFailed`, `SsdWornOut`                                        | a disk fails its SMART check, or has used over 80 % of its rated writes          |
+| `SystemdUnitFailed`                                                | a systemd unit on the latitude has failed for 5 minutes                          |
+| `TemperatureHigh`, `RaspiTemperatureHigh`, `SwitchTemperatureHigh` | for 10 minutes: latitude over 90 °C, raspi5 over 80 °C, CRS310 over 70 °C        |
+| `Watchdog`                                                         | always. It pings healthchecks.io, which raises the alarm when the pings stop     |
+
+```sh
+# On the latitude: what is firing right now?
+curl -s localhost:9090/api/v1/alerts | jq -r '.data.alerts[] | "\(.labels.alertname) \(.labels.instance) \(.state)"'
+
+# Test alert: arrives within a minute, "Resolved" follows 5 to 10 minutes later
+curl -s -XPOST localhost:9093/api/v2/alerts -H 'Content-Type: application/json' -d '[{"labels":{"alertname":"TestAlert","instance":"latitude-7490","severity":"warning"},"annotations":{"description":"If you can read this, alerts work."}}]'
+```
+
+- Silence an alert (maintenance, a known problem): Grafana → Alerting → Silences, data source "Alertmanager".
+- Add a rule: one more `(rule "Name" "severity" "how long" "expression" "text")` in `alerts.nix`. Names must be unique.
 
 ## Dev
 
