@@ -71,7 +71,7 @@ Nix flake for my machines.
 2. Roles decide what a host *is*. A host file only holds hardware and things true for that one machine.
 3. A shared module sets values a host may override with `lib.mkDefault`. A host sets plain values.
 4. Settings in my home folder go in `home/`. Programs without a config go in the package list of a role.
-5. On the Mac, prefer nixpkgs. Fall back to Homebrew only when nixpkgs has no macOS build or is clearly behind, and say why in a comment.
+5. A Mac app comes from wherever its version is newest. Check nixpkgs and Homebrew before adding one, and say why in a comment if it's Homebrew. If both are equal, take nixpkgs. Programs the t480 needs too stay in nixpkgs, because Homebrew only runs on the Mac.
 
 ## Quick Start
 
@@ -387,6 +387,12 @@ nix search nixpkgs package-name
 ```sh
 # Brew
 brew search package-name
+```
+
+```sh
+# Which one is newer? First my nixpkgs, then Homebrew
+nix eval --raw ~/nix-config#darwinConfigurations.m3-air.pkgs.package-name.version
+brew info package-name
 ```
 
 ```sh
