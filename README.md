@@ -15,6 +15,7 @@ Nix flake for my machines.
 ├── flake.nix                      # inputs, outputs, which modules each host gets
 ├── flake.lock                     # pinned versions of every input
 ├── prek.toml                      # git hooks: format + lint on commit, flake check on push
+├── .sops.yaml                     # which keys can decrypt which secrets file
 ├── modules/
 │   ├── common/                    # every host (macOS + NixOS, workstation + server)
 │   │   ├── default.nix            #   small CLI set, time zone
@@ -39,6 +40,11 @@ Nix flake for my machines.
     │   └── hardware-configuration.nix    # generated, don't edit by hand
     └── latitude-7490/
         ├── configuration.nix      # disk encryption + TPM, battery, lid, fwupd
+        ├── secure-boot.nix        # lanzaboote, keys in /var/lib/sbctl
+        ├── sops.nix               # sops-nix: decrypts secrets.yaml with the host key
+        ├── secrets.yaml           # encrypted secrets
+        ├── monitoring.nix         # Prometheus, exporters, Grafana
+        ├── dashboards/            # Grafana dashboards as JSON
         └── hardware-configuration.nix    # generated, don't edit by hand
 ```
 
@@ -205,6 +211,51 @@ Keys: my age key on the Mac (`~/Library/Application Support/sops/age/keys.txt`, 
 - Use a secret: declare `sops.secrets."name" = { owner = "…"; };` and point the service at `config.sops.secrets."name".path`
 - New host or reinstall (new host key): get the recipient with `ssh <host> cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age`, update `.sops.yaml`, then `sops updatekeys hosts/<host>/secrets.yaml`
 - Lost Mac key: restore it from Bitwarden. Without it, secrets can't be edited, only replaced.
+
+| Secret (latitude)        | Used by                                                                 |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `grafana/secret_key`     | Grafana, encrypts what it stores. Never change it.                      |
+| `grafana/admin_password` | Grafana, only at its very first start (see Monitoring)                  |
+| `fritzbox/password`      | fritz exporter, FRITZ!Box user `prometheus`                             |
+| `homeassistant/token`    | Prometheus, long-lived token of the Home Assistant user `prometheus`    |
+
+## Monitoring
+
+Prometheus on the latitude collects metrics, Grafana shows them: <http://192.168.178.7:3000>, user `lars`, password in Bitwarden. Everything is in `hosts/latitude-7490/monitoring.nix`. Prometheus and the exporters on the latitude only listen on localhost; only Grafana (port 3000) is open to the LAN.
+
+| Job             | Target          | Where the metrics come from                                                                       |
+| --------------- | --------------- | ------------------------------------------------------------------------------------------------- |
+| `node`          | `latitude-7490` | node exporter on the latitude                                                                     |
+| `node`          | `opnsense`      | `os-node_exporter` plugin on `192.168.1.1:9100`, a LAN firewall rule allows only the latitude     |
+| `smartctl`      | `latitude-7490` | smartctl exporter: SSD health                                                                     |
+| `fritz`         | `fritzbox`      | fritz exporter on the latitude → TR-064 of the FRITZ!Box, user `prometheus`, every 60 s           |
+| `snmp`          | `crs310`        | SNMP exporter on the latitude → CRS310, SNMP v2c `public`, read-only, only from `192.168.178.7`   |
+| `homeassistant` | `raspi5`        | Home Assistant's Prometheus integration (`prometheus:` in `configuration.yaml`), every 60 s       |
+
+```sh
+# On the latitude: all targets up?
+curl -s localhost:9090/api/v1/targets | jq -r '.data.activeTargets[] | "\(.labels.job) \(.labels.instance) \(.health) \(.lastError)"'
+```
+
+Adding a target:
+
+- Another machine with a node exporter on port 9100: one line in `nodeHosts`.
+- Another exporter on the latitude: enable it under `services.prometheus.exporters.<name>` with `listenAddress = "127.0.0.1"`, then add a job with `target "<name>" (local exporters.<name>.port)`.
+- A secret for it (password, token): declare it in `monitoring.nix` next to the exporter, owned by the user the exporter runs as.
+
+Grafana's admin password from sops only counts at Grafana's first start, when it creates its database. Changing it later in `secrets.yaml` doesn't change the login; that needs `grafana cli admin reset-admin-password`.
+
+### Dashboards
+
+Every JSON file in `hosts/latitude-7490/dashboards/` is loaded when Grafana starts. Changes made in the web UI can't be saved. To change or add one: edit it in the UI, export it as JSON, save it into the folder (each dashboard needs its own `uid`), commit, deploy.
+
+| File                                                       | Source                                                                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `node-exporter-full.json`, `node-exporter-bsd.json`        | [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards), commit `379822b`  |
+| `fritz-exporter-overview.json`, `fritz-exporter-home.json` | [pdreker/fritz_exporter](https://github.com/pdreker/fritz_exporter) `misc/grafana`, v4.0.3 |
+| `crs310.json`, `raspi5.json`                               | written for this repo                                                                      |
+
+To update a pinned dashboard, download it again from a newer commit, look at the diff, commit. Keep the fritz dashboards on the exporter version nixpkgs ships.
 
 ## Dev
 
