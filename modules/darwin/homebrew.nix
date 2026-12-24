@@ -38,6 +38,7 @@
 
     casks = [
       "actual" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=actual#show=actual-client
+      "alt-tab"
       "betterdisplay"
       "bitwarden"
       "claude"
@@ -64,11 +65,11 @@
       "raspberry-pi-imager" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=rpi-imager#show=rpi-imager
       "rectangle"
       "rex-app"
+      "secretive"
       "signal" # emojis weird on nixpkg
       "stats" # newer than nixpkg
       "sweet-home3d"
       "tailscale-app"
-      "thaw" # newer than nixpkg
       "tor-browser"
       "vivaldi" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=vivaldi#show=vivaldi
       "vlc"
