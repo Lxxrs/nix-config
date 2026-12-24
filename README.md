@@ -400,6 +400,18 @@ brew info package-name
 mas search package-name
 ```
 
+### Release
+
+When a topic is finished and deployed. The counter starts at 1 again every month.
+
+```sh
+git cliff --tag 26.12.1 -o CHANGELOG.md
+git add CHANGELOG.md
+git commit -m "chore(release): 26.12.1"
+git tag -a 26.12.1 -m "26.12.1"
+git push --follow-tags
+```
+
 ## Inspiration
 
 Configs and guides this repo learned from: [docs/inspiration.md](docs/inspiration.md).
