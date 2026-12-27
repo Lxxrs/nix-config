@@ -21,11 +21,21 @@ in
     restartUnits = [ "microvm@runner-codeberg.service" ];
   };
 
-  systemd.services."microvm@runner-codeberg" = {
-    # Every start of the VM begins with an empty disk
-    serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/rm -f /var/lib/microvms/runner-codeberg/jobs.img";
-    # Also restart the VM when only its memory, CPUs or disk change
-    restartTriggers = [ config.microvm.vms.runner-codeberg.config.config.microvm.declaredRunner ];
+  systemd.services = {
+    "microvm@runner-codeberg" = {
+      # Every start of the VM begins with an empty disk
+      serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/rm -f /var/lib/microvms/runner-codeberg/jobs.img";
+      # Also restart the VM when only its memory, CPUs or disk change
+      restartTriggers = [ config.microvm.vms.runner-codeberg.config.config.microvm.declaredRunner ];
+    };
+
+    # A fresh VM before Renovate starts (Monday, 04:00 UTC): nothing is left of
+    # earlier jobs that could read the bot's token. Also updates the job images.
+    runner-codeberg-refresh = {
+      startAt = "Mon 04:30";
+      serviceConfig.Type = "oneshot";
+      script = "systemctl try-restart microvm@runner-codeberg.service";
+    };
   };
 
   # The VM: a NixOS of its own, built and restarted together with the latitude
