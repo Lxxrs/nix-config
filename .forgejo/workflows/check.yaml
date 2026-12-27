@@ -1,0 +1,25 @@
+# .forgejo/workflows/check.yaml
+#
+# Runs on every pull request: evaluates all three hosts, like the git hook does
+# before a push. Nothing is built, so a package that fails to build only shows up
+# with `deploy-latitude build` or `darwin-rebuild build`.
+#
+# Nix fetches the pull request itself, so there is no checkout step. `shallow=1`
+# skips the history, which Codeberg sometimes takes too long to send.
+
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: forgejo-runner
+    container:
+      image: docker.io/nixos/nix:2.35.6
+    steps:
+      - name: evaluate all hosts
+        env:
+          FLAKE: git+https://codeberg.org/${{ forge.repository }}?ref=${{ forge.ref }}&rev=${{ forge.sha }}&shallow=1
+        run: nix --extra-experimental-features "nix-command flakes" flake check --all-systems --no-build "$FLAKE"

@@ -21,9 +21,12 @@ in
     restartUnits = [ "microvm@runner-codeberg.service" ];
   };
 
-  # Every start of the VM begins with an empty disk
-  systemd.services."microvm@runner-codeberg".serviceConfig.ExecStartPre =
-    "${pkgs.coreutils}/bin/rm -f /var/lib/microvms/runner-codeberg/jobs.img";
+  systemd.services."microvm@runner-codeberg" = {
+    # Every start of the VM begins with an empty disk
+    serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/rm -f /var/lib/microvms/runner-codeberg/jobs.img";
+    # Also restart the VM when only its memory, CPUs or disk change
+    restartTriggers = [ config.microvm.vms.runner-codeberg.config.config.microvm.declaredRunner ];
+  };
 
   # The VM: a NixOS of its own, built and restarted together with the latitude
   microvm.vms.runner-codeberg.config =
@@ -34,7 +37,7 @@ in
       microvm = {
         hypervisor = "qemu";
         vcpu = 2;
-        mem = 3072; # MiB
+        mem = 5120; # MiB. Checking all hosts of this repo needs about 3 GB
         interfaces = [
           {
             type = "tap";
