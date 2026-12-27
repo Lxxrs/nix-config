@@ -22,6 +22,7 @@
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
       "hermes-agent" # not available as nixpkg
       "hf"
+      "hugo"
       "incus" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=incus#show=incus
       "iperf3"
       "lazygit" # v0.66 - newer than nixpkg
@@ -49,6 +50,7 @@
       "etcher"
       "firefox"
       "focusrite-control-2"
+      "font-fontawesome"
       "helium-browser" # not available as nixpkg - https://search.nixos.org/packages?channel=unstable&query=helium
       "hermes-desktop" # not available as nixpkg
       "homebrew-app"
@@ -72,6 +74,7 @@
       "sweet-home3d"
       "tailscale-app"
       "tor-browser"
+      "ungoogled-chromium"
       "vivaldi" # not available for aarch64-darwin - https://search.nixos.org/packages?channel=unstable&query=vivaldi#show=vivaldi
       "vlc"
       "zen" # not available as nixpkg
