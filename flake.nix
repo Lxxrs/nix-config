@@ -2,17 +2,15 @@
   description = "Lars' nix flake";
 
   inputs = {
-    # nix-darwin workstations
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # nix-darwin workstations: the version nix-darwin tests every week
+    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+    nixpkgs.follows = "nix-darwin/nixpkgs";
 
     # NixOS workstations
-    nixos-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixos-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     # NixOS servers (latest stable release)
-    nixos-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
-
-    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     # Secure Boot for the latitude (pinned to a release)
     lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
