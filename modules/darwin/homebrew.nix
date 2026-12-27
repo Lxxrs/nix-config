@@ -32,6 +32,7 @@
       "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
       "prek" # newer than nixpkg - https://repology.org/project/prek/versions
       "ripgrep" # opencode dependency
+      "talosctl" # newer than nixpkg - https://repology.org/project/talosctl/versions
       "tree-sitter-cli"
       "typstyle" # newer than nixpkg - https://repology.org/project/typstyle/versions
     ];
