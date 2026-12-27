@@ -69,7 +69,6 @@
     localsend
 
     # Misc
-    claude-code
     go-task
     kind
     kubectl

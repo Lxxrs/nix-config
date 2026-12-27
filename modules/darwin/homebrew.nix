@@ -44,6 +44,7 @@
       "betterdisplay"
       "bitwarden"
       "claude"
+      "claude-code@latest"
       "dangerzone"
       "davit"
       "ente-auth"
