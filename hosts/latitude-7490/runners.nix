@@ -34,7 +34,7 @@ in
       microvm = {
         hypervisor = "qemu";
         vcpu = 2;
-        mem = 3072; # MiB
+        mem = 5120; # MiB. Checking all hosts of this repo needs about 3 GB
         interfaces = [
           {
             type = "tap";
