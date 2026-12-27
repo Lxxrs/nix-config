@@ -13,6 +13,7 @@
     ./monitoring.nix
     ./probes.nix
     ./alerts.nix
+    ./runners.nix
   ];
 
   boot = {
