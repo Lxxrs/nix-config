@@ -8,5 +8,12 @@
     "enabled": true,
     "commitMessageAction": "Update flake.lock",
     "schedule": ["at any time"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "New images wait 7 days, because most compromised releases are noticed by then",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAge": "7 days"
+    }
+  ]
 }
