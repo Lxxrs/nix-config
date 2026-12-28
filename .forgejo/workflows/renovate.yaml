@@ -1,0 +1,38 @@
+# .forgejo/workflows/renovate.yaml
+#
+# Looks for updates once a week (flake.lock and the images in the workflows) and
+# opens pull requests. It never merges. What it may do is in renovate.json.
+#
+# The runner's VM is restarted shortly before (see runners.nix), so nothing from
+# earlier jobs is left that could read the bot's token.
+#
+# Secrets (repo settings > Actions > Secrets):
+#   RENOVATE_TOKEN  Codeberg token of the bot account. Permissions: repository
+#                   and issue read and write, user and organization read.
+#   GH_TOKEN        github.com token without any permissions. For release notes,
+#                   and because GitHub allows more requests with one.
+
+name: Renovate
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+
+jobs:
+  renovate:
+    runs-on: forgejo-runner
+    container:
+      image: docker.io/renovate/renovate:45.44.5
+    steps:
+      - name: renovate
+        run: renovate
+        env:
+          RENOVATE_PLATFORM: forgejo
+          RENOVATE_ENDPOINT: https://codeberg.org
+          RENOVATE_REPOSITORIES: Lxrs/nix-config
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN }}
