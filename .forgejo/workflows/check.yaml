@@ -21,5 +21,12 @@ jobs:
     steps:
       - name: evaluate all hosts
         env:
+          NIX_CONFIG: experimental-features = nix-command flakes
           FLAKE: git+https://codeberg.org/${{ forge.repository }}?ref=${{ forge.ref }}&rev=${{ forge.sha }}&shallow=1
-        run: nix --extra-experimental-features "nix-command flakes" flake check --all-systems --no-build "$FLAKE"
+        run: |
+          # Codeberg sometimes takes too long to answer, so try the download up to 5 times
+          for i in 1 2 3 4 5; do
+            nix flake metadata "$FLAKE" && break
+            sleep 30
+          done
+          nix flake check --all-systems --no-build "$FLAKE"
