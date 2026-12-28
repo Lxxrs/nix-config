@@ -17,7 +17,7 @@ jobs:
   check:
     runs-on: forgejo-runner
     container:
-      image: docker.io/nixos/nix:2.35.6
+      image: docker.io/nixos/nix:2.35.6@sha256:b49cb33f3a7e5cf3933ad8774529de0e3807ec5cf54987aa7ccdfb49f2fc55ed
     steps:
       - name: evaluate all hosts
         env:
