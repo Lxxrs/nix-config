@@ -18,6 +18,7 @@
       "antoniorodr/memo/memo"
       "steipete/tap/remindctl"
       "astro"
+      "colima" # nixpkgs: doesn't build on the Mac - https://github.com/NixOS/nixpkgs/pull/607718
       "container" # newer than nixpkg - https://repology.org/project/container/versions
       "git-annex" # newer than nixpkg - https://repology.org/project/git-annex/versions
       "hermes-agent" # not available as nixpkg
@@ -30,6 +31,7 @@
       "mermaid-cli" # newer than nixpkg - https://repology.org/project/mermaid-cli/versions
       "mole"
       "opencode"
+      "podman" # nixpkgs: doesn't build on the Mac - https://github.com/NixOS/nixpkgs/pull/607718
       "poppler" # newer than nixpkg - https://repology.org/project/poppler/versions
       "prek" # newer than nixpkg - https://repology.org/project/prek/versions
       "ripgrep" # opencode dependency

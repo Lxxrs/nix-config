@@ -31,7 +31,6 @@
     go
     golangci-lint
     nodejs
-    podman
     tytanic
 
     # Language servers, one for each vim.lsp.enable in home/nvim/init.lua

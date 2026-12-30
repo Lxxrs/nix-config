@@ -11,7 +11,6 @@ in
     # List packages installed in system profile. To search by name, run:
     # $ nix search nixpkgs wget
     systemPackages = with pkgs; [
-      colima
       ghostty-bin
       mas
       nixos-rebuild
